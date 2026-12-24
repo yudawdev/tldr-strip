@@ -1,53 +1,52 @@
 /**
  * Curated flat-pop editorial color systems for tldr-strip.
- * Every band guarantees high-contrast legibility with crisp ink strokes (#141414).
+ * All band combinations are checked for crisp legibility with ink strokes (#141414).
  */
 
 export const INK = '#141414';
 
 export const PALETTES = {
-  'pop-editorial': {
-    id: 'pop-editorial',
-    name: 'Pop Editorial',
-    description: 'High-contrast flat color blocks inspired by bold editorial comic posters.',
+  'studio-pop': {
+    id: 'studio-pop',
+    name: 'Studio Pop',
+    description: 'Deep slate-indigo anchor with warm butter, coral, mint, and lavender blocks.',
     ink: '#141414',
     cover: {
-      topBg: '#0A5A3D',
-      title: '#FFB3D1',
-      bottomBg: '#FFD24A',
+      topBg: '#1B2A4A',
+      title: '#FFE066',
+      pillBg: '#B8F2C6',
+      pillText: '#141414',
+      bottomBg: '#FFF4DC',
       subtitle: '#141414',
-      teaserBg: '#141414',
+      teaserBg: '#FFE066',
       mascotFill: '#FFFFFF',
     },
     parade: [
-      '#FFD24A', '#2447E6', '#FFB3D1', '#0A5A3D',
-      '#8FD3FF', '#FF6A4D', '#A9E5B3', '#6A3BB0',
-      '#FF9A2E', '#FFF3D6', '#C9B3FF', '#A61C3C',
+      '#FFE066', '#FF8C69', '#B8F2C6', '#8CE0FF', '#E2CCFF',
     ],
     accents: {
-      yellow: '#FFD24A',
-      blue: '#2447E6',
-      pink: '#FFB3D1',
-      green: '#0A5A3D',
-      sky: '#8FD3FF',
-      coral: '#FF6A4D',
-      mint: '#A9E5B3',
-      purple: '#6A3BB0',
-      orange: '#FF9A2E',
-      cream: '#FFF3D6',
+      yellow: '#FFE066',
+      blue: '#2C49A8',
+      pink: '#FFC2DC',
+      green: '#145345',
+      sky: '#8CE0FF',
+      coral: '#FF8C69',
+      mint: '#B8F2C6',
+      purple: '#7048C6',
+      orange: '#FFB057',
+      cream: '#FFF4DC',
       white: '#FFFFFF',
     },
     bands: [
-      { bg: '#FFD24A', title: '#141414', body: '#141414', pillBg: '#FFFFFF', pillText: '#141414', dark: false },
-      { bg: '#2447E6', title: '#FFD24A', body: '#FFFFFF', pillBg: '#FFD24A', pillText: '#141414', dark: true },
-      { bg: '#FFB3D1', title: '#141414', body: '#141414', pillBg: '#FFFFFF', pillText: '#141414', dark: false },
-      { bg: '#0A5A3D', title: '#FFB3D1', body: '#FFFFFF', pillBg: '#FFB3D1', pillText: '#141414', dark: true },
-      { bg: '#8FD3FF', title: '#141414', body: '#141414', pillBg: '#FFFFFF', pillText: '#141414', dark: false },
-      { bg: '#FF6A4D', title: '#141414', body: '#141414', pillBg: '#FFFFFF', pillText: '#141414', dark: false },
-      { bg: '#A9E5B3', title: '#141414', body: '#141414', pillBg: '#FFFFFF', pillText: '#141414', dark: false },
-      { bg: '#6A3BB0', title: '#A9E5B3', body: '#FFFFFF', pillBg: '#A9E5B3', pillText: '#141414', dark: true },
-      { bg: '#FF9A2E', title: '#141414', body: '#141414', pillBg: '#FFFFFF', pillText: '#141414', dark: false },
-      { bg: '#FFF3D6', title: '#141414', body: '#141414', pillBg: '#FFD24A', pillText: '#141414', dark: false },
+      { bg: '#FFE066', title: '#141414', body: '#141414', pillBg: '#FFFFFF', pillText: '#141414', dark: false },
+      { bg: '#1B2A4A', title: '#B8F2C6', body: '#F8FAFC', pillBg: '#FFE066', pillText: '#141414', dark: true },
+      { bg: '#FF8C69', title: '#141414', body: '#141414', pillBg: '#FFF4DC', pillText: '#141414', dark: false },
+      { bg: '#B8F2C6', title: '#141414', body: '#141414', pillBg: '#FFFFFF', pillText: '#141414', dark: false },
+      { bg: '#E2CCFF', title: '#141414', body: '#141414', pillBg: '#FFFFFF', pillText: '#141414', dark: false },
+      { bg: '#145345', title: '#FFE066', body: '#F8FAFC', pillBg: '#8CE0FF', pillText: '#141414', dark: true },
+      { bg: '#8CE0FF', title: '#141414', body: '#141414', pillBg: '#FFFFFF', pillText: '#141414', dark: false },
+      { bg: '#FFC2DC', title: '#141414', body: '#141414', pillBg: '#FFFFFF', pillText: '#141414', dark: false },
+      { bg: '#FFF4DC', title: '#141414', body: '#141414', pillBg: '#FFE066', pillText: '#141414', dark: false },
     ],
   },
 
@@ -59,15 +58,15 @@ export const PALETTES = {
     cover: {
       topBg: '#16161A',
       title: '#D9FF42',
+      pillBg: '#67E8F9',
+      pillText: '#111111',
       bottomBg: '#67E8F9',
       subtitle: '#111111',
-      teaserBg: '#111111',
+      teaserBg: '#D9FF42',
       mascotFill: '#FFFFFF',
     },
     parade: [
-      '#D9FF42', '#67E8F9', '#FF70A6', '#FF9F1C',
-      '#A78BFA', '#4ADE80', '#FDE047', '#FB7185',
-      '#38BDF8', '#FFFBEB', '#F472B6', '#2563EB',
+      '#D9FF42', '#FF70A6', '#FF9F1C', '#A78BFA', '#4ADE80',
     ],
     accents: {
       yellow: '#D9FF42',
@@ -103,15 +102,15 @@ export const PALETTES = {
     cover: {
       topBg: '#1B4332',
       title: '#F4C2C2',
-      bottomBg: '#E9C46A',
+      pillBg: '#E9C46A',
+      pillText: '#1A1A18',
+      bottomBg: '#FAF6EE',
       subtitle: '#1A1A18',
-      teaserBg: '#1A1A18',
+      teaserBg: '#E9C46A',
       mascotFill: '#FAF6EE',
     },
     parade: [
-      '#E9C46A', '#1D3557', '#F4C2C2', '#1B4332',
-      '#A8DADC', '#E07A5F', '#A3B18A', '#5A3E6B',
-      '#F2A65A', '#FAF6EE', '#CDB4DB', '#9B2226',
+      '#E9C46A', '#1D3557', '#F4C2C2', '#E07A5F', '#A3B18A',
     ],
     accents: {
       yellow: '#E9C46A',
@@ -147,15 +146,15 @@ export const PALETTES = {
     cover: {
       topBg: '#141414',
       title: '#FAF8F4',
-      bottomBg: '#E63946',
-      subtitle: '#FFFFFF',
-      teaserBg: '#141414',
+      pillBg: '#E63946',
+      pillText: '#FFFFFF',
+      bottomBg: '#FAF8F4',
+      subtitle: '#141414',
+      teaserBg: '#E63946',
       mascotFill: '#FAF8F4',
     },
     parade: [
-      '#FAF8F4', '#E63946', '#D6D3CD', '#27272A',
-      '#FAF8F4', '#E63946', '#D6D3CD', '#27272A',
-      '#FAF8F4', '#E63946', '#D6D3CD', '#27272A',
+      '#E63946', '#141414', '#D6D3CD', '#27272A', '#E63946',
     ],
     accents: {
       yellow: '#E63946',
@@ -181,12 +180,20 @@ export const PALETTES = {
   },
 };
 
-export function getPalette(id = 'pop-editorial') {
-  return PALETTES[id] || PALETTES['pop-editorial'];
+export function isValidHex(value) {
+  return typeof value === 'string' && /^#[0-9A-Fa-f]{6}$/.test(value.trim());
+}
+
+export function safeHex(value, fallback) {
+  return isValidHex(value) ? value.trim() : fallback;
+}
+
+export function getPalette(id = 'studio-pop') {
+  return PALETTES[id] || PALETTES['studio-pop'];
 }
 
 export function getBandStyle(palette, index, overrideBg) {
   const base = palette.bands[index % palette.bands.length];
-  if (!overrideBg) return base;
-  return { ...base, bg: overrideBg };
+  if (!isValidHex(overrideBg)) return base;
+  return { ...base, bg: overrideBg.trim() };
 }

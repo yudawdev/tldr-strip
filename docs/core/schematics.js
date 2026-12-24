@@ -1,6 +1,6 @@
 /**
  * 12 built-in flat thick-stroke schematic SVG templates (380x300 viewBox)
- * + bespoke customSvg injector with {{MASCOT:...}} macro support.
+ * + optional trusted customSvg injector (disabled by default in public Web Studio).
  */
 
 import { renderMascot } from './mascots.js';
@@ -28,24 +28,10 @@ function esc(str = '') {
     .replace(/"/g, '&quot;');
 }
 
-function monoText(text, x, y, { size = 16, fill = '#141414', anchor = 'middle', weight = 700 } = {}) {
+function monoText(text, x, y, { size = 15, fill = '#141414', anchor = 'middle', weight = 700 } = {}) {
   return `<text x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="${size}" font-weight="${weight}" fill="${fill}">${esc(text)}</text>`;
 }
 
-/**
- * Strip potentially unsafe tags/handlers from custom SVG snippets.
- */
-export function sanitizeCustomSvg(svg = '') {
-  return String(svg)
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
-    .replace(/<foreignObject[\s\S]*?>[\s\S]*?<\/foreignObject>/gi, '')
-    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-    .replace(/javascript:/gi, '');
-}
-
-/**
- * Expand {{MASCOT:x,y,scale,mood,pose}} macros inside agent-authored custom SVGs.
- */
 function isVeryDarkHex(hex = '#FFFFFF') {
   const clean = String(hex).replace('#', '');
   if (clean.length !== 6) return false;
@@ -55,34 +41,51 @@ function isVeryDarkHex(hex = '#FFFFFF') {
   return (r * 299 + g * 587 + b * 114) / 1000 < 52;
 }
 
+/**
+ * Strip unsafe elements/handlers from trusted custom SVG snippets.
+ */
+export function sanitizeCustomSvg(svg = '') {
+  return String(svg)
+    .replace(/<(script|foreignObject|iframe|object|embed|style|link|meta|base)[\s\S]*?>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<(script|foreignObject|iframe|object|embed|style|link|meta|base)\b[^>]*\/?>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/\b(?:xlink:)?href\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/javascript:/gi, '');
+}
+
 function expandMascotMacros(svg, { mascotPack, ink, limbInk, accent }) {
   return svg.replace(/\{\{MASCOT:([^}]+)\}\}/g, (_, argsStr) => {
     const parts = argsStr.split(',').map((s) => s.trim());
     const x = parseFloat(parts[0]) || 76;
     const y = parseFloat(parts[1]) || 84;
-    const scale = parseFloat(parts[2]) || 0.92;
+    const scale = parseFloat(parts[2]) || 0.9;
     const mood = parts[3] || 'happy';
     const pose = parts[4] || 'point-right';
-    const fill = parts[5] || '#FFFFFF';
+    const fill = /^#[0-9A-Fa-f]{6}$/.test(parts[5] || '') ? parts[5] : '#FFFFFF';
     return renderMascot({ pack: mascotPack, x, y, scale, fill, ink, limbInk, mood, pose, accent });
   });
 }
 
-export function renderSchematic(visual = {}, { palette, mascotPack = 'pebble', index = 0, bandBg = '' } = {}) {
+export function renderSchematic(
+  visual = {},
+  { palette, mascotPack = 'bot', index = 0, bandBg = '', allowCustomSvg = false } = {}
+) {
   const ink = palette.ink || '#141414';
   const limbInk = isVeryDarkHex(bandBg) ? '#F4F4F5' : ink;
   const c = palette.accents;
   const hasMascot = mascotPack !== 'none';
 
-  // 1) Agent-authored bespoke inline SVG
-  if (visual && typeof visual.customSvg === 'string' && visual.customSvg.trim()) {
+  // Custom inline SVG only when explicitly enabled in trusted mode (CLI / Agent)
+  if (allowCustomSvg && visual && typeof visual.customSvg === 'string' && visual.customSvg.trim()) {
     const clean = sanitizeCustomSvg(visual.customSvg.trim());
     const expanded = expandMascotMacros(clean, { mascotPack, ink, limbInk, accent: c.yellow });
     return `<svg viewBox="0 0 380 300" class="band-svg" role="img" aria-label="${esc(visual.alt || 'Illustration')}">${expanded}</svg>`;
   }
 
-  const preset = visual?.preset || SCHEMATIC_PRESETS[index % SCHEMATIC_PRESETS.length];
-  const p = visual?.props || {};
+  const preset = SCHEMATIC_PRESETS.includes(visual?.preset)
+    ? visual.preset
+    : SCHEMATIC_PRESETS[index % SCHEMATIC_PRESETS.length];
+  const p = visual?.props && typeof visual.props === 'object' ? visual.props : {};
   const mood = visual?.mood || 'happy';
 
   let inner = '';
@@ -90,70 +93,68 @@ export function renderSchematic(visual = {}, { palette, mascotPack = 'pebble', i
 
   switch (preset) {
     case 'binder': {
-      const title = p.title || 'PROJECT';
-      const blocks = p.blocks || ['DOCS', 'NOTES', '+ chats'];
+      const title = p.title || 'REPO';
+      const blocks = Array.isArray(p.blocks) ? p.blocks : ['SPEC', 'TESTS', 'DOCS'];
       const mascot = hasMascot
-        ? renderMascot({ pack: mascotPack, x: 74, y: 86, scale: 0.92, fill: c.white, ink, limbInk, mood, pose: 'point-right', accent: c.pink })
+        ? renderMascot({ pack: mascotPack, x: 74, y: 88, scale: 0.9, fill: c.white, ink, limbInk, mood, pose: 'point-right', accent: c.pink })
         : '';
       inner = `
         ${mascot}
-        <g transform="translate(${146 + shift}, 26)">
-          <rect x="0" y="0" width="198" height="246" rx="22" fill="${c.white}" stroke="${ink}" stroke-width="6.5"/>
-          <path d="M 22 0 L 40 0 L 40 246 L 22 246 Q 0 246 0 224 L 0 22 Q 0 0 22 0 Z" fill="${c.blue}" stroke="${ink}" stroke-width="6.5"/>
-          <rect x="56" y="24" width="122" height="38" rx="10" fill="${c.pink}" stroke="${ink}" stroke-width="5"/>
-          ${monoText(title, 117, 43, { size: 15, fill: ink })}
-          <rect x="56" y="78" width="56" height="68" rx="10" fill="${c.sky}" stroke="${ink}" stroke-width="5"/>
-          ${monoText(blocks[0] || 'PDF', 84, 112, { size: 14, fill: ink })}
-          <rect x="122" y="78" width="56" height="68" rx="10" fill="${c.mint}" stroke="${ink}" stroke-width="5"/>
-          <line x1="136" y1="104" x2="164" y2="104" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>
-          <line x1="136" y1="120" x2="164" y2="120" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>
-          <rect x="56" y="164" width="122" height="48" rx="12" fill="${c.cream}" stroke="${ink}" stroke-width="5"/>
-          ${monoText(blocks[2] || '+ notes', 117, 188, { size: 14, fill: ink })}
+        <g transform="translate(${146 + shift}, 28)">
+          <rect x="0" y="20" width="204" height="224" rx="22" fill="${c.white}" stroke="${ink}" stroke-width="6.5"/>
+          <path d="M 0 36 Q 0 10 22 10 L 96 10 Q 112 10 120 28 L 204 28 L 204 58 L 0 58 Z" fill="${c.yellow}" stroke="${ink}" stroke-width="6.5" stroke-linejoin="round"/>
+          ${monoText(title, 58, 34, { size: 14, fill: ink })}
+          <rect x="20" y="76" width="76" height="62" rx="12" fill="${c.sky}" stroke="${ink}" stroke-width="5"/>
+          ${monoText(blocks[0] || 'SPEC', 58, 107, { size: 13, fill: ink })}
+          <rect x="108" y="76" width="76" height="62" rx="12" fill="${c.mint}" stroke="${ink}" stroke-width="5"/>
+          ${monoText(blocks[1] || 'TESTS', 146, 107, { size: 13, fill: ink })}
+          <rect x="20" y="154" width="164" height="66" rx="14" fill="${c.cream}" stroke="${ink}" stroke-width="5"/>
+          ${monoText(blocks[2] || 'DOCS', 102, 187, { size: 14, fill: ink })}
         </g>
       `;
       break;
     }
 
     case 'panel': {
-      const header = p.header || 'AGENT TAB';
-      const rows = p.rows || ['Calendar', 'Draft reply'];
-      const cta = p.cta || '1-TAP OK';
+      const header = p.header || 'PRE-SHIP';
+      const rows = Array.isArray(p.rows) ? p.rows : ['Lint pass', 'Tests green'];
+      const cta = p.cta || 'DEPLOY';
       const mascot = hasMascot
-        ? renderMascot({ pack: mascotPack, x: 74, y: 92, scale: 0.90, fill: c.white, ink, limbInk, mood: 'smile', pose: 'point-right', accent: c.yellow })
+        ? renderMascot({ pack: mascotPack, x: 74, y: 92, scale: 0.88, fill: c.white, ink, limbInk, mood: 'smile', pose: 'point-right', accent: c.yellow })
         : '';
       inner = `
         ${mascot}
-        <g transform="translate(${146 + shift}, 22)">
-          <rect x="0" y="0" width="206" height="254" rx="22" fill="${c.white}" stroke="${ink}" stroke-width="6.5"/>
-          <path d="M 22 0 L 184 0 Q 206 0 206 22 L 206 50 L 0 50 L 0 22 Q 0 0 22 0 Z" fill="${c.yellow}" stroke="${ink}" stroke-width="6.5"/>
-          ${monoText(header, 103, 25, { size: 16, fill: ink })}
-          <rect x="20" y="70" width="166" height="44" rx="14" fill="${c.mint}" stroke="${ink}" stroke-width="5"/>
-          ${monoText(rows[0] || 'Step 1', 36, 92, { size: 14, fill: ink, anchor: 'start' })}
-          <circle cx="164" cy="92" r="11" fill="${c.green}" stroke="${ink}" stroke-width="4.5"/>
-          <rect x="20" y="128" width="166" height="44" rx="14" fill="${c.pink}" stroke="${ink}" stroke-width="5"/>
-          ${monoText(rows[1] || 'Step 2', 36, 150, { size: 14, fill: ink, anchor: 'start' })}
-          <rect x="20" y="186" width="166" height="48" rx="24" fill="${c.coral}" stroke="${ink}" stroke-width="5"/>
-          ${monoText(cta, 103, 210, { size: 15, fill: '#FFFFFF' })}
+        <g transform="translate(${146 + shift}, 24)">
+          <rect x="0" y="0" width="206" height="252" rx="22" fill="${c.white}" stroke="${ink}" stroke-width="6.5"/>
+          <path d="M 22 0 L 184 0 Q 206 0 206 22 L 206 48 L 0 48 L 0 22 Q 0 0 22 0 Z" fill="${c.yellow}" stroke="${ink}" stroke-width="6.5"/>
+          ${monoText(header, 103, 24, { size: 15, fill: ink })}
+          <rect x="20" y="68" width="166" height="44" rx="12" fill="${c.mint}" stroke="${ink}" stroke-width="5"/>
+          ${monoText(rows[0] || 'Check 1', 36, 90, { size: 13, fill: ink, anchor: 'start' })}
+          <circle cx="164" cy="90" r="10" fill="${c.green}" stroke="${ink}" stroke-width="4.5"/>
+          <rect x="20" y="126" width="166" height="44" rx="12" fill="${c.cream}" stroke="${ink}" stroke-width="5"/>
+          ${monoText(rows[1] || 'Check 2', 36, 148, { size: 13, fill: ink, anchor: 'start' })}
+          <rect x="20" y="186" width="166" height="46" rx="14" fill="${c.coral}" stroke="${ink}" stroke-width="5"/>
+          ${monoText(cta, 103, 209, { size: 14, fill: '#FFFFFF' })}
         </g>
       `;
       break;
     }
 
     case 'hub': {
-      const nodes = p.nodes || ['Docs', 'Notes', 'Files'];
+      const nodes = Array.isArray(p.nodes) ? p.nodes : ['CLI', 'Web', 'Skill'];
       const nodeColors = [c.yellow, c.sky, c.mint];
       const mascot = hasMascot
-        ? renderMascot({ pack: mascotPack, x: 274, y: 88, scale: 0.94, fill: c.white, ink, limbInk, mood, pose: 'point-left', accent: c.sky })
-        : `<g transform="translate(268, 150)"><circle cx="0" cy="0" r="46" fill="${c.white}" stroke="${ink}" stroke-width="6.5"/>${monoText(p.hubLabel || 'HUB', 0, 0, { size: 18, fill: ink })}</g>`;
+        ? renderMascot({ pack: mascotPack, x: 274, y: 88, scale: 0.92, fill: c.white, ink, limbInk, mood, pose: 'point-left', accent: c.sky })
+        : `<g transform="translate(268, 150)"><circle cx="0" cy="0" r="46" fill="${c.white}" stroke="${ink}" stroke-width="6.5"/>${monoText(p.hubLabel || 'CORE', 0, 0, { size: 17, fill: ink })}</g>`;
       inner = `
-        <line x1="158" y1="68" x2="226" y2="128" stroke="${ink}" stroke-width="6.5" stroke-linecap="round"/>
-        <line x1="158" y1="150" x2="224" y2="150" stroke="${ink}" stroke-width="6.5" stroke-linecap="round"/>
-        <line x1="158" y1="232" x2="226" y2="172" stroke="${ink}" stroke-width="6.5" stroke-linecap="round"/>
+        <line x1="158" y1="68" x2="226" y2="128" stroke="${limbInk}" stroke-width="6.5" stroke-linecap="round"/>
+        <line x1="158" y1="150" x2="224" y2="150" stroke="${limbInk}" stroke-width="6.5" stroke-linecap="round"/>
+        <line x1="158" y1="232" x2="226" y2="172" stroke="${limbInk}" stroke-width="6.5" stroke-linecap="round"/>
         ${nodes.slice(0, 3).map((label, i) => {
           const y = 40 + i * 82;
           return `
             <rect x="24" y="${y}" width="136" height="56" rx="16" fill="${nodeColors[i]}" stroke="${ink}" stroke-width="6"/>
-            ${monoText(label, 92, y + 28, { size: 16, fill: ink })}
+            ${monoText(label, 92, y + 28, { size: 15, fill: ink })}
           `;
         }).join('')}
         ${mascot}
@@ -162,28 +163,29 @@ export function renderSchematic(visual = {}, { palette, mascotPack = 'pebble', i
     }
 
     case 'scanner': {
+      const label = p.label || '390px OK';
       const mascot = hasMascot
-        ? renderMascot({ pack: mascotPack, x: 70, y: 88, scale: 0.90, fill: c.white, ink, limbInk, mood: 'wow', pose: 'stand', accent: c.yellow })
+        ? renderMascot({ pack: mascotPack, x: 74, y: 90, scale: 0.88, fill: c.white, ink, limbInk, mood: 'focus', pose: 'point-right', accent: c.yellow })
         : '';
       inner = `
         ${mascot}
-        <g transform="translate(${136 + shift}, 34)">
-          <polygon points="62,116 214,22 214,210" fill="${c.yellow}" stroke="${ink}" stroke-width="6.5" stroke-linejoin="round"/>
-          <rect x="0" y="54" width="76" height="124" rx="18" fill="${c.white}" stroke="${ink}" stroke-width="6.5"/>
-          <circle cx="38" cy="110" r="22" fill="${c.sky}" stroke="${ink}" stroke-width="5.5"/>
-          <circle cx="38" cy="110" r="8" fill="${ink}"/>
-          <rect x="122" y="66" width="74" height="100" rx="14" fill="${c.white}" stroke="${ink}" stroke-width="6"/>
-          <circle cx="159" cy="96" r="11" fill="${c.coral}" stroke="${ink}" stroke-width="4.5"/>
-          <line x1="140" y1="126" x2="178" y2="126" stroke="${ink}" stroke-width="5.5" stroke-linecap="round"/>
-          <line x1="146" y1="144" x2="172" y2="144" stroke="${ink}" stroke-width="5.5" stroke-linecap="round"/>
+        <g transform="translate(${148 + shift}, 26)">
+          <rect x="20" y="0" width="154" height="246" rx="26" fill="${c.white}" stroke="${ink}" stroke-width="6.5"/>
+          <rect x="68" y="14" width="58" height="10" rx="5" fill="${ink}"/>
+          <rect x="36" y="38" width="122" height="142" rx="14" fill="${c.sky}" stroke="${ink}" stroke-width="5"/>
+          <rect x="50" y="54" width="94" height="44" rx="8" fill="${c.yellow}" stroke="${ink}" stroke-width="4.5"/>
+          <line x1="52" y1="118" x2="142" y2="118" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>
+          <line x1="52" y1="140" x2="118" y2="140" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>
+          <rect x="36" y="196" width="122" height="34" rx="10" fill="${c.mint}" stroke="${ink}" stroke-width="4.5"/>
+          ${monoText(label, 97, 213, { size: 13, fill: ink })}
         </g>
       `;
       break;
     }
 
     case 'transform': {
-      const fromLabel = p.fromLabel || 'sketch';
-      const badge = p.badge || 'LIVE APP';
+      const fromLabel = p.fromLabel || 'draft';
+      const badge = p.badge || 'VERIFIED';
       inner = `
         <g transform="translate(16, 36)">
           <rect x="0" y="18" width="134" height="196" rx="20" fill="${c.cream}" stroke="${ink}" stroke-width="6.5"/>
@@ -193,7 +195,7 @@ export function renderSchematic(visual = {}, { palette, mascotPack = 'pebble', i
           <line x1="26" y1="156" x2="108" y2="156" stroke="${ink}" stroke-width="4.5" stroke-dasharray="7 7" stroke-linecap="round"/>
           ${monoText(fromLabel, 67, 190, { size: 13, fill: ink })}
 
-          <path d="M 148 116 L 194 116 M 180 102 L 196 116 L 180 130" fill="none" stroke="${ink}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 148 116 L 194 116 M 180 102 L 196 116 L 180 130" fill="none" stroke="${limbInk}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 
           <rect x="210" y="2" width="142" height="228" rx="22" fill="${c.white}" stroke="${ink}" stroke-width="6.5"/>
           <path d="M 232 2 L 330 2 Q 352 2 352 24 L 352 44 L 210 44 L 210 24 Q 210 2 232 2 Z" fill="${c.blue}" stroke="${ink}" stroke-width="6.5"/>
@@ -204,16 +206,16 @@ export function renderSchematic(visual = {}, { palette, mascotPack = 'pebble', i
           <rect x="228" y="110" width="48" height="48" rx="10" fill="${c.pink}" stroke="${ink}" stroke-width="5"/>
           <rect x="286" y="110" width="48" height="48" rx="10" fill="${c.mint}" stroke="${ink}" stroke-width="5"/>
           <rect x="228" y="172" width="106" height="38" rx="19" fill="${c.green}" stroke="${ink}" stroke-width="5"/>
-          ${monoText(badge, 281, 191, { size: 13, fill: '#FFFFFF' })}
+          ${monoText(badge, 281, 191, { size: 12, fill: '#FFFFFF' })}
         </g>
       `;
       break;
     }
 
     case 'terminal': {
-      const cmd = p.cmd || '$ run local';
-      const sub = p.sub || 'model:fast';
-      const badge = p.badge || 'OFFLINE OK';
+      const cmd = p.cmd || '$ npm test';
+      const sub = p.sub || 'all checks ok';
+      const badge = p.badge || 'EXIT 0';
       const mascot = hasMascot
         ? renderMascot({ pack: mascotPack, x: 298, y: 88, scale: 0.88, fill: c.white, ink, limbInk, mood, pose: 'wave', accent: c.mint })
         : '';
@@ -221,10 +223,10 @@ export function renderSchematic(visual = {}, { palette, mascotPack = 'pebble', i
         <g transform="translate(${hasMascot ? 16 : 64}, 66)">
           <rect x="16" y="0" width="210" height="148" rx="18" fill="${ink}" stroke="${ink}" stroke-width="6"/>
           <rect x="30" y="16" width="182" height="116" rx="10" fill="${c.cream}"/>
-          ${monoText(cmd, 42, 46, { size: 14, fill: ink, anchor: 'start' })}
-          ${monoText(sub, 42, 74, { size: 14, fill: c.green, anchor: 'start' })}
-          <rect x="42" y="94" width="106" height="26" rx="8" fill="${c.mint}" stroke="${ink}" stroke-width="3.5"/>
-          ${monoText(badge, 95, 107, { size: 11, fill: ink })}
+          ${monoText(cmd, 42, 46, { size: 13.5, fill: ink, anchor: 'start' })}
+          ${monoText(sub, 42, 74, { size: 13.5, fill: c.green, anchor: 'start' })}
+          <rect x="42" y="94" width="108" height="26" rx="8" fill="${c.mint}" stroke="${ink}" stroke-width="3.5"/>
+          ${monoText(badge, 96, 107, { size: 11, fill: ink })}
           <polygon points="0,148 242,148 228,176 14,176" fill="${c.white}" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/>
         </g>
         ${mascot}
@@ -233,7 +235,7 @@ export function renderSchematic(visual = {}, { palette, mascotPack = 'pebble', i
     }
 
     case 'media': {
-      const badge = p.badge || 'SLIDES + VIDEO';
+      const badge = p.badge || '4:5 PNG';
       const mascot = hasMascot
         ? renderMascot({ pack: mascotPack, x: 74, y: 94, scale: 0.88, fill: c.white, ink, limbInk, mood: 'smile', pose: 'point-right', accent: c.mint })
         : '';
@@ -255,9 +257,9 @@ export function renderSchematic(visual = {}, { palette, mascotPack = 'pebble', i
     }
 
     case 'highlight': {
-      const code = p.code || '#FF6A4D';
+      const code = p.code || 'SCOPE LOCKED';
       const mascot = hasMascot
-        ? renderMascot({ pack: mascotPack, x: 292, y: 88, scale: 0.90, fill: c.white, ink, limbInk, mood, pose: 'wave', accent: c.yellow })
+        ? renderMascot({ pack: mascotPack, x: 292, y: 88, scale: 0.9, fill: c.white, ink, limbInk, mood, pose: 'wave', accent: c.yellow })
         : '';
       inner = `
         <g transform="translate(${hasMascot ? 16 : 68}, 42)">
@@ -265,7 +267,7 @@ export function renderSchematic(visual = {}, { palette, mascotPack = 'pebble', i
           <rect x="20" y="20" width="176" height="126" rx="14" fill="${c.sky}" stroke="${ink}" stroke-width="5"/>
           <circle cx="164" cy="52" r="18" fill="${c.yellow}" stroke="${ink}" stroke-width="5"/>
           <rect x="44" y="54" width="84" height="72" rx="10" fill="${c.coral}" stroke="${ink}" stroke-width="5.5" stroke-dasharray="10 7"/>
-          ${monoText(code, 108, 178, { size: 17, fill: ink })}
+          ${monoText(code, 108, 178, { size: 15, fill: ink })}
         </g>
         ${mascot}
       `;
@@ -274,22 +276,22 @@ export function renderSchematic(visual = {}, { palette, mascotPack = 'pebble', i
 
     case 'checklist': {
       const title = p.title || 'CHECKLIST';
-      const items = p.items || ['Clear hook', 'Tight copy', 'Ship it'];
+      const items = Array.isArray(p.items) ? p.items : ['Repro steps', 'Root cause', 'Add test'];
       const mascot = hasMascot
-        ? renderMascot({ pack: mascotPack, x: 74, y: 92, scale: 0.90, fill: c.white, ink, limbInk, mood, pose: 'point-right', accent: c.mint })
+        ? renderMascot({ pack: mascotPack, x: 74, y: 92, scale: 0.9, fill: c.white, ink, limbInk, mood, pose: 'point-right', accent: c.mint })
         : '';
       inner = `
         ${mascot}
         <g transform="translate(${146 + shift}, 24)">
           <rect x="0" y="0" width="204" height="250" rx="22" fill="${c.white}" stroke="${ink}" stroke-width="6.5"/>
           <rect x="28" y="22" width="148" height="36" rx="10" fill="${c.yellow}" stroke="${ink}" stroke-width="5"/>
-          ${monoText(title, 102, 40, { size: 15, fill: ink })}
+          ${monoText(title, 102, 40, { size: 14, fill: ink })}
           ${items.slice(0, 3).map((item, i) => {
             const y = 84 + i * 54;
             return `
               <circle cx="38" cy="${y + 14}" r="14" fill="${c.mint}" stroke="${ink}" stroke-width="4.5"/>
               <path d="M 32 ${y + 14} L 37 ${y + 19} L 45 ${y + 9}" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-              ${monoText(item, 64, y + 14, { size: 14, fill: ink, anchor: 'start' })}
+              ${monoText(item, 64, y + 14, { size: 13.5, fill: ink, anchor: 'start' })}
             `;
           }).join('')}
         </g>
@@ -298,7 +300,7 @@ export function renderSchematic(visual = {}, { palette, mascotPack = 'pebble', i
     }
 
     case 'flow': {
-      const steps = p.steps || ['INPUT', 'DISTILL', 'PUBLISH'];
+      const steps = Array.isArray(p.steps) ? p.steps : ['DRAFT', 'VERIFY', 'SHIP'];
       const fills = [c.cream, c.yellow, c.mint];
       const mascot = hasMascot
         ? renderMascot({ pack: mascotPack, x: 74, y: 90, scale: 0.88, fill: c.white, ink, limbInk, mood, pose: 'point-right', accent: c.sky })
@@ -309,11 +311,11 @@ export function renderSchematic(visual = {}, { palette, mascotPack = 'pebble', i
           ${steps.slice(0, 3).map((step, i) => {
             const y = i * 94;
             const arrow = i < 2
-              ? `<path d="M 102 ${y + 62} L 102 ${y + 88} M 92 ${y + 78} L 102 ${y + 88} L 112 ${y + 78}" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`
+              ? `<path d="M 102 ${y + 62} L 102 ${y + 88} M 92 ${y + 78} L 102 ${y + 88} L 112 ${y + 78}" fill="none" stroke="${limbInk}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`
               : '';
             return `
               <rect x="0" y="${y}" width="204" height="58" rx="16" fill="${fills[i]}" stroke="${ink}" stroke-width="6"/>
-              ${monoText(step, 102, y + 29, { size: 16, fill: ink })}
+              ${monoText(step, 102, y + 29, { size: 15, fill: ink })}
               ${arrow}
             `;
           }).join('')}
@@ -323,7 +325,7 @@ export function renderSchematic(visual = {}, { palette, mascotPack = 'pebble', i
     }
 
     case 'bars': {
-      const badge = p.badge || '+3.4x SAVE';
+      const badge = p.badge || 'BENCHMARK';
       const mascot = hasMascot
         ? renderMascot({ pack: mascotPack, x: 72, y: 92, scale: 0.88, fill: c.white, ink, limbInk, mood: 'wink', pose: 'point-right', accent: c.yellow })
         : '';
@@ -332,7 +334,7 @@ export function renderSchematic(visual = {}, { palette, mascotPack = 'pebble', i
         <g transform="translate(${144 + shift}, 28)">
           <rect x="0" y="0" width="212" height="242" rx="22" fill="${c.white}" stroke="${ink}" stroke-width="6.5"/>
           <rect x="28" y="20" width="156" height="36" rx="18" fill="${c.mint}" stroke="${ink}" stroke-width="4.5"/>
-          ${monoText(badge, 106, 38, { size: 14, fill: ink })}
+          ${monoText(badge, 106, 38, { size: 13.5, fill: ink })}
           <rect x="28" y="156" width="38" height="54" rx="8" fill="${c.sky}" stroke="${ink}" stroke-width="5"/>
           <rect x="84" y="120" width="38" height="90" rx="8" fill="${c.yellow}" stroke="${ink}" stroke-width="5"/>
           <rect x="140" y="78" width="38" height="132" rx="8" fill="${c.coral}" stroke="${ink}" stroke-width="5"/>
@@ -343,21 +345,21 @@ export function renderSchematic(visual = {}, { palette, mascotPack = 'pebble', i
     }
 
     case 'split': {
-      const left = p.left || 'RAW';
-      const right = p.right || 'CLEAN';
+      const left = p.left || 'LONG DRAFT';
+      const right = p.right || 'CUT 50%';
       inner = `
         <g transform="translate(18, 42)">
           <rect x="0" y="12" width="142" height="196" rx="20" fill="${c.cream}" stroke="${ink}" stroke-width="6.5"/>
           <path d="M 26 56 Q 71 42 116 56" fill="none" stroke="${ink}" stroke-width="5.5" stroke-linecap="round"/>
           <path d="M 26 92 Q 71 78 116 92" fill="none" stroke="${ink}" stroke-width="5.5" stroke-linecap="round"/>
           <path d="M 26 128 Q 71 114 116 128" fill="none" stroke="${ink}" stroke-width="5.5" stroke-linecap="round"/>
-          ${monoText(left, 71, 176, { size: 15, fill: ink })}
+          ${monoText(left, 71, 176, { size: 13.5, fill: ink })}
 
-          <path d="M 154 110 L 194 110 M 181 97 L 196 110 L 181 123" fill="none" stroke="${ink}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 154 110 L 194 110 M 181 97 L 196 110 L 181 123" fill="none" stroke="${limbInk}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 
           <rect x="206" y="4" width="142" height="212" rx="20" fill="${c.white}" stroke="${ink}" stroke-width="6.5"/>
           <rect x="226" y="24" width="102" height="32" rx="10" fill="${c.yellow}" stroke="${ink}" stroke-width="4.5"/>
-          ${monoText(right, 277, 40, { size: 14, fill: ink })}
+          ${monoText(right, 277, 40, { size: 13.5, fill: ink })}
           <circle cx="236" cy="84" r="6" fill="${c.green}"/>
           <line x1="252" y1="84" x2="324" y2="84" stroke="${ink}" stroke-width="5.5" stroke-linecap="round"/>
           <circle cx="236" cy="116" r="6" fill="${c.green}"/>
@@ -372,7 +374,7 @@ export function renderSchematic(visual = {}, { palette, mascotPack = 'pebble', i
     }
 
     default:
-      return renderSchematic({ preset: 'binder', props: p }, { palette, mascotPack, index });
+      return renderSchematic({ preset: 'binder', props: p }, { palette, mascotPack, index, bandBg, allowCustomSvg: false });
   }
 
   return `<svg viewBox="0 0 380 300" class="band-svg" role="img" aria-label="${esc(visual?.alt || preset)}">${inner}</svg>`;

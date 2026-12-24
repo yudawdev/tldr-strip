@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
  * Generates a crisp 1280x640 GitHub Social Preview banner (docs/assets/social-preview.png)
- * showcasing tldr-strip's 4:5 color-block slides.
+ * showcasing tldr-strip's original 4:5 color-block slides.
  */
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, renameSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { captureSlides } from '../src/cli/capture.mjs';
@@ -22,7 +22,7 @@ const html = `<!doctype html>
 <link href="${getGoogleFontsLink()}" rel="stylesheet"/>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1280px; height: 640px; overflow: hidden; background: #0A5A3D; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; background: #1B2A4A; }
   .banner {
     width: 1280px;
     height: 640px;
@@ -31,14 +31,14 @@ const html = `<!doctype html>
     grid-template-columns: 540px 1fr;
     align-items: center;
     padding: 0 56px 0 64px;
-    background: #0A5A3D;
+    background: #1B2A4A;
     font-family: 'Space Grotesk', sans-serif;
   }
   .bottom-bar {
     position: absolute;
     left: 0; right: 0; bottom: 0;
     height: 32px;
-    background: #FFD24A;
+    background: #FFE066;
     border-top: 4px solid #141414;
   }
   .left {
@@ -49,7 +49,7 @@ const html = `<!doctype html>
     z-index: 2;
   }
   .pill {
-    background: #FFD24A;
+    background: #B8F2C6;
     color: #141414;
     border: 3.5px solid #141414;
     border-radius: 10px;
@@ -62,12 +62,12 @@ const html = `<!doctype html>
   h1 {
     font-family: 'Anton', Impact, sans-serif;
     font-size: 98px;
-    line-height: 0.96;
-    color: #FFB3D1;
+    line-height: 0.98;
+    color: #FFE066;
     letter-spacing: -0.01em;
   }
   .sub {
-    color: #FFFFFF;
+    color: #F8FAFC;
     font-size: 25px;
     font-weight: 600;
     line-height: 1.36;
@@ -75,7 +75,7 @@ const html = `<!doctype html>
   }
   .cmd {
     background: #141414;
-    color: #A9E5B3;
+    color: #B8F2C6;
     border: 3px solid #FFFFFF;
     border-radius: 12px;
     padding: 11px 18px;
@@ -111,7 +111,7 @@ const html = `<!doctype html>
     <div class="left">
       <span class="pill">AGENT SKILL · CLI · WEB STUDIO</span>
       <h1>tldr-strip</h1>
-      <p class="sub">Turn any article, thread, or doc into bold 4:5 color-block visual TL;DR carousels.</p>
+      <p class="sub">Turn articles, threads, or notes into crisp 4:5 color-block visual TL;DR carousels.</p>
       <div class="cmd">$ npx skills add yudawdev/tldr-strip</div>
     </div>
     <div class="cards">
@@ -133,8 +133,6 @@ const [saved] = await captureSlides({
   scale: 1,
   outDir,
 });
-// Rename slide-01.png -> social-preview.png
-const { renameSync } = await import('node:fs');
 const dest = resolve(outDir, 'social-preview.png');
 renameSync(saved, dest);
 console.log(`✓ Generated GitHub Social Preview: ${dest}`);

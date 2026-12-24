@@ -1,119 +1,103 @@
 import { PALETTES } from './core/palettes.js';
 import { SCHEMATIC_PRESETS } from './core/schematics.js';
-import { compileDeck, getSlideStyles } from './core/renderer.js';
+import { compileDeck, getSlideStyles, SLIDE_WIDTH, SLIDE_HEIGHT } from './core/renderer.js';
 import { validateDeck } from './core/validator.js';
 
 const EXAMPLES = {
   en: {
-    palette: 'pop-editorial',
-    mascot: 'pebble',
+    palette: 'studio-pop',
+    mascot: 'bot',
     footer: 'MADE WITH TLDR-STRIP',
     cover: {
-      title: '9 crisp AI habits that save hours every week',
-      subtitle: '9 best workflows, TL;DR',
+      eyebrow: 'SOLO BUILDER FIELD NOTES',
+      title: '6 pre-ship checks\nthat save launches',
+      subtitle: 'Before you post the link',
     },
     items: [
       {
-        tag: 'WORKSPACES',
-        title: 'Bundle context in one notebook',
-        body: 'Group specs, PDFs, past notes and custom rules into a single project folder so every prompt starts warm.',
-        visual: { preset: 'binder', props: { title: 'PROJECT', blocks: ['PDF', 'NOTES', '+ chats'] } },
+        tag: 'MOBILE FIRST',
+        title: 'Open your demo on a 390px phone',
+        body: 'Most launch traffic clicks from a mobile feed. Make sure the core output appears above the fold with zero clipping.',
+        visual: { preset: 'scanner', props: { label: '390px OK' } },
       },
       {
-        tag: 'AGENTS',
-        title: 'Stage actions before approving',
-        body: 'Let an agent draft calendar invites, emails and PR descriptions first, then confirm the high-stakes click yourself.',
-        visual: { preset: 'panel', props: { header: 'AGENT TAB', rows: ['Calendar', 'Gmail draft'], cta: '1-TAP OK' } },
+        tag: 'CLEAN RUN',
+        title: 'Install your own tool from scratch',
+        body: 'Run your public README commands inside a brand-new empty directory. Author machines hide missing paths and cached globals.',
+        visual: { preset: 'terminal', props: { cmd: '$ mkdir /tmp/test', sub: 'fresh install ok', badge: 'CLEAN ENV' } },
       },
       {
-        tag: 'CONTEXT',
-        title: 'Connect your real files safely',
-        body: 'Link only the folders you need—receipts, docs or notes—so answers cite your real numbers instead of guessing.',
-        visual: { preset: 'hub', props: { nodes: ['Wallet', 'Drive', 'Notes'] } },
+        tag: 'INPUT GUARD',
+        title: 'Block exports on invalid state',
+        body: 'Validate every field before rendering and disable export on errors so users never download stale or half-broken artifacts.',
+        visual: { preset: 'panel', props: { header: 'PRE-FLIGHT', rows: ['Schema valid', 'Snapshot locked'], cta: 'EXPORT OK' } },
       },
       {
-        tag: 'MULTIMODAL',
-        title: 'Point your camera to debug',
-        body: 'Snap error lights, wiring panels or dense manuals to extract structured checklists straight into a table.',
-        visual: { preset: 'scanner' },
+        tag: 'INCOGNITO QA',
+        title: 'Click every public link signed out',
+        body: 'Test your homepage, docs and live URLs in a private browser tab to catch expired domains, broken paths and 404 assets.',
+        visual: { preset: 'checklist', props: { title: 'LINK AUDIT', items: ['HTTP 200 OK', 'Zero 404s', 'Export works'] } },
       },
       {
-        tag: 'PROTOTYPING',
-        title: 'Turn napkin sketches into UI',
-        body: 'Photograph a hand-drawn wireframe and ask for a working single-file prototype you can refine live in minutes.',
-        visual: { preset: 'transform', props: { fromLabel: 'sketch', badge: 'LIVE APP' } },
+        tag: 'SINGLE SOURCE',
+        title: 'Share one core across CLI and web',
+        body: 'Keep rendering and validation in one plain ESM module so browser previews and headless exports never drift apart.',
+        visual: { preset: 'hub', props: { nodes: ['Web Studio', 'Node CLI', 'Agent Skill'] } },
       },
       {
-        tag: 'LOCAL MODELS',
-        title: 'Run open models offline',
-        body: 'Keep private notes and quick drafts local on a 16 GB laptop—zero cloud latency, zero token bills on flights.',
-        visual: { preset: 'terminal', props: { cmd: '$ ollama run', sub: 'gemma4:12b', badge: 'OFFLINE OK' } },
-      },
-      {
-        tag: 'WRITING',
-        title: 'Turn rough bullets into crisp copy',
-        body: 'Paste messy voice memos plus your target audience to get four punchy, concrete points with strong verbs.',
-        visual: { preset: 'split', props: { left: 'raw notes', right: 'SHARP' } },
-      },
-      {
-        tag: 'PRESENTATIONS',
-        title: 'Ship slides & decks from docs',
-        body: 'Feed a finished memo to generate a clean visual outline and narrated overview before polishing the final story.',
-        visual: { preset: 'media', props: { badge: 'SLIDES + DECK' } },
-      },
-      {
-        tag: 'DESIGN',
-        title: 'Edit one region, lock the rest',
-        body: 'Isolate a single object or exact hex swatch so brand colors and layout stay untouched across every iteration.',
-        visual: { preset: 'highlight', props: { code: '#FF6A4D' } },
+        tag: 'COPY EDIT',
+        title: 'Cut half the text before posting',
+        body: 'Delete empty adjectives and unverified claims. Concrete nouns, real commands and one visual proof beat a wall of hype.',
+        visual: { preset: 'split', props: { left: 'long pitch', right: 'CRISP' } },
       },
     ],
   },
 
   zh: {
-    palette: 'pop-editorial',
+    palette: 'matcha-print',
     mascot: 'pip',
-    footer: 'TLDR-STRIP · 开源可视化总结工具',
+    footer: 'TLDR-STRIP · FIELD NOTES',
     cover: {
-      title: '高效使用 AI 编程的\n6 个黄金习惯',
-      subtitle: '6 条实战经验，TL;DR',
+      eyebrow: 'ENGINEERING NOTES',
+      title: '让 AI 稳定交付的\n6 条工程习惯',
+      subtitle: '少返工的实操清单',
     },
     items: [
       {
-        tag: '上下文管理',
-        title: '把需求文档收进同一工作区',
-        body: '把背景文档、接口定义和约束条件集中放进项目目录，每次对话直接复用，不再重复粘贴。',
-        visual: { preset: 'binder', props: { title: 'SPEC', blocks: ['PRD', 'API', '+ rules'] } },
+        tag: '上下文边界',
+        title: '把约束和目标写进同一份文档',
+        body: '动手前先在一页里写清输入格式、边界条件和不做什么，减少对话中途反复纠偏。',
+        visual: { preset: 'binder', props: { title: 'SPEC', blocks: ['SCOPE', 'RULES', 'NON-GOALS'] } },
       },
       {
-        tag: '人机协作',
-        title: '先让 Agent 出草稿再一键确认',
-        body: '先生成变更计划、测试清单和 PR 描述，关键写入与发布动作留给自己最后拍板。',
-        visual: { preset: 'panel', props: { header: 'PLAN MODE', rows: ['Diff 审阅', '单测通过'], cta: 'CONFIRM' } },
+        tag: '状态流转',
+        title: '先把验证和发布拆成独立阶段',
+        body: '让 Agent 先产出计划、测试结果与变更摘要，确认无误后再执行对外发布动作。',
+        visual: { preset: 'flow', props: { steps: ['PLAN', 'VERIFY', 'PUBLISH'] } },
       },
       {
-        tag: '原型验证',
-        title: '草图拍照直接生成可点原型',
-        body: '纸上画出核心布局拍张照，5 分钟跑出可交互页面，先对齐体验再写后端逻辑。',
-        visual: { preset: 'transform', props: { fromLabel: '纸面草图', badge: 'LIVE UI' } },
+        tag: '隔离验收',
+        title: '在干净目录重跑一次安装命令',
+        body: '本机缓存常常掩盖路径硬编码和隐式依赖，换一个空白临时目录跑通才算真正可交付。',
+        visual: { preset: 'terminal', props: { cmd: '$ cd /tmp/fresh', sub: 'verify from zero', badge: 'PASS' } },
       },
       {
-        tag: '本地隐私',
-        title: '敏感资料用本地开源模型跑',
-        body: '普通 16GB 笔记本即可离线运行轻量开源模型，处理个人财务与日记零数据外泄。',
-        visual: { preset: 'terminal', props: { cmd: '$ ollama run', sub: 'local-12b', badge: 'OFFLINE OK' } },
+        tag: '交叉评审',
+        title: '发版前换一个模型挑刺',
+        body: '同一个模型容易顺着自己的思路自圆其说，引入独立视角的审查能快速暴露盲区和边界漏洞。',
+        visual: { preset: 'panel', props: { header: 'REVIEW', rows: ['安全边界', '移动端实测'], cta: 'FIX P0' } },
       },
       {
-        tag: '知识沉淀',
-        title: '把零散踩坑笔记压成清单',
-        body: '每次排障结束后把杂乱记录整理成 3 条可复用检查项，下次遇到同类报错秒级定位。',
-        visual: { preset: 'checklist', props: { title: 'SOP', items: ['复现步骤', '根因定位', '预防单测'] } },
+        tag: '故障沉淀',
+        title: '把每次踩坑压缩成 3 条检查项',
+        body: '修完问题后别只留长日志，把复现条件、根因和回归测试收进短清单，下次直接复用。',
+        visual: { preset: 'checklist', props: { title: 'POSTMORTEM', items: ['最小复现', '根因记录', '防回归检查'] } },
       },
       {
-        tag: '视觉表达',
-        title: '长文转 4:5 撞色图卡传播',
-        body: '把 3000 字长文提炼成 6–9 张高对比矢量卡片，文字永不糊、收藏率比纯文字高数倍。',
-        visual: { preset: 'bars', props: { badge: '高收藏结构' } },
+        tag: '清晰表达',
+        title: '删掉未经验证的夸张数字',
+        body: '用真实截图、可运行命令和明确边界代替空泛形容词，技术内容的可信度首先来自克制。',
+        visual: { preset: 'split', props: { left: '口号堆砌', right: '可验证' } },
       },
     ],
   },
@@ -123,60 +107,82 @@ const AI_PROMPT_TEMPLATE = `Turn the source text below into a valid JSON deck fo
 
 Strict editorial rules:
 - Pick 6, 9, or 12 highest-signal points (multiples of 3 fill every slide evenly).
-- cover.title: 5-9 punchy words (never a full paragraph).
-- cover.subtitle: "<N> best tips, TL;DR"
+- cover.eyebrow: 2-4 UPPERCASE words
+- cover.title: 5-9 punchy words (use \\n for clean breaks)
+- cover.subtitle: 3-6 words
 - Each item:
-  - tag: 1-3 UPPERCASE words (<= 18 chars)
+  - tag: 1-3 UPPERCASE words (<= 22 chars)
   - title: 3-6 words, action verb first
-  - body: 14-24 words (or 30-50 CJK chars), concrete action + outcome, zero filler
-  - visual: pick one preset from ["binder","panel","hub","scanner","transform","terminal","media","highlight","checklist","flow","bars","split"] with matching short props.
+  - body: 14-24 words (or 30-50 CJK chars), concrete action + outcome, zero unverified claims
+  - visual: pick one preset from ["binder","panel","hub","scanner","transform","terminal","media","highlight","checklist","flow","bars","split"] with matching short props (do NOT use customSvg in Web Studio).
 
 Return ONLY valid JSON matching this schema:
 {
-  "palette": "pop-editorial",
-  "mascot": "pebble",
+  "palette": "studio-pop",
+  "mascot": "bot",
   "footer": "MADE WITH TLDR-STRIP",
-  "cover": { "title": "...", "subtitle": "9 best tips, TL;DR" },
+  "cover": { "eyebrow": "FIELD NOTES", "title": "...", "subtitle": "..." },
   "items": [
     {
       "tag": "CATEGORY",
       "title": "Action-first title",
       "body": "One concrete sentence explaining how and why.",
-      "visual": { "preset": "binder", "props": { "title": "TOPIC", "blocks": ["A", "B", "+ more"] } }
+      "visual": { "preset": "checklist", "props": { "title": "CHECKLIST", "items": ["Step 1", "Step 2", "Step 3"] } }
     }
   ]
 }
 
 SOURCE TEXT:
-[Paste your article, X thread, YouTube transcript, or notes here]`;
+[Paste your article, X thread, transcript, or notes here]`;
 
-let state = {
-  deck: structuredClone(EXAMPLES.en),
+// Strict separated state: draft vs. last validated snapshot
+const initialDeck = structuredClone(EXAMPLES.en);
+const state = {
+  validDeck: initialDeck,
+  validCompiled: compileDeck(initialDeck, { allowCustomSvg: false }),
+  jsonDraft: JSON.stringify(initialDeck, null, 2),
+  isValid: true,
+  errorText: '',
+  warnings: [],
+  dirty: false,
   tab: 'visual',
   view: 'single',
   currentSlide: 0,
-  compiled: null,
+  exporting: false,
 };
 
-// Inject core slide CSS once
 document.getElementById('tldr-core-styles').textContent = getSlideStyles();
 
+const sidebar = document.getElementById('sidebar');
 const paletteSelect = document.getElementById('palette-select');
+const paletteSelectMobile = document.getElementById('palette-select-mobile');
 const mascotSelect = document.getElementById('mascot-select');
+const mascotSelectMobile = document.getElementById('mascot-select-mobile');
 const exampleSelect = document.getElementById('example-select');
+const exampleSelectMobile = document.getElementById('example-select-mobile');
 const editorPanel = document.getElementById('editor-panel');
 const stageCanvas = document.getElementById('stage-canvas');
 const slideIndicator = document.getElementById('slide-indicator');
 const validationStatus = document.getElementById('validation-status');
 const slideSummary = document.getElementById('slide-summary');
+const staleBanner = document.getElementById('stale-banner');
 const exportSandbox = document.getElementById('export-sandbox');
+const btnExportOne = document.getElementById('btn-export-one');
+const btnExportAll = document.getElementById('btn-export-all');
+const btnToggleEditor = document.getElementById('btn-toggle-editor');
+const mobileExtraControls = document.getElementById('mobile-extra-controls');
 
-// Populate palette options
+// Populate palette dropdowns
 for (const [id, pal] of Object.entries(PALETTES)) {
-  const opt = document.createElement('option');
-  opt.value = id;
-  opt.textContent = pal.name;
-  paletteSelect.appendChild(opt);
+  const opt1 = document.createElement('option');
+  opt1.value = id;
+  opt1.textContent = pal.name;
+  paletteSelect.appendChild(opt1);
+
+  const opt2 = document.createElement('option');
+  opt2.value = id;
+  opt2.textContent = `Theme: ${pal.name}`;
+  paletteSelectMobile.appendChild(opt2);
 }
 
 function showToast(msg) {
@@ -187,38 +193,102 @@ function showToast(msg) {
   showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
 }
 
-function renderStage() {
-  const check = validateDeck(state.deck);
+function syncDropdowns() {
+  const pal = state.validDeck.palette || 'studio-pop';
+  const mas = state.validDeck.mascot ?? 'bot';
+  paletteSelect.value = pal;
+  paletteSelectMobile.value = pal;
+  mascotSelect.value = mas;
+  mascotSelectMobile.value = mas;
+}
+
+function updateExportButtons() {
+  const disabled = !state.isValid || state.exporting;
+  btnExportOne.disabled = disabled;
+  btnExportAll.disabled = disabled;
+  staleBanner.classList.toggle('show', !state.isValid);
+  if (!state.isValid) {
+    staleBanner.textContent = `Invalid deck (${state.errorText}) — preview paused on last valid snapshot. Export disabled until fixed.`;
+  }
+}
+
+/**
+ * Commit a candidate deck object through unified validator (safe Web Studio mode: allowCustomSvg=false).
+ */
+function applyCandidateDeck(candidate, { syncJsonDraft = true } = {}) {
+  const check = validateDeck(candidate, { allowCustomSvg: false });
   if (!check.valid) {
+    state.isValid = false;
+    state.errorText = check.errors[0];
+    state.warnings = check.warnings;
+    renderStatusAndStage();
+    return false;
+  }
+
+  state.validDeck = structuredClone(candidate);
+  state.validCompiled = compileDeck(state.validDeck, { allowCustomSvg: false });
+  state.isValid = true;
+  state.errorText = '';
+  state.warnings = check.warnings;
+  if (syncJsonDraft) {
+    state.jsonDraft = JSON.stringify(state.validDeck, null, 2);
+  }
+  syncDropdowns();
+  renderStatusAndStage();
+  return true;
+}
+
+function getTargetSingleWidth() {
+  const canvasWidth = stageCanvas.clientWidth || window.innerWidth;
+  const padding = window.innerWidth <= 980 ? 28 : 48;
+  return Math.max(240, Math.min(486, canvasWidth - padding));
+}
+
+function renderStatusAndStage() {
+  if (!state.isValid) {
     validationStatus.className = 'status-err';
-    validationStatus.textContent = `✖ ${check.errors[0]}`;
-  } else if (check.warnings.length > 0) {
+    validationStatus.textContent = `✖ ${state.errorText}`;
+  } else if (state.warnings.length > 0) {
     validationStatus.className = 'status-ok';
-    validationStatus.textContent = `✓ Valid (${check.warnings.length} tip)`;
-    validationStatus.title = check.warnings.join('\n');
+    validationStatus.textContent = `✓ Valid (${state.warnings.length} tip)`;
+    validationStatus.title = state.warnings.join('\n');
   } else {
     validationStatus.className = 'status-ok';
     validationStatus.textContent = '✓ Valid deck';
     validationStatus.title = '';
   }
 
-  state.compiled = compileDeck(state.deck);
-  const total = state.compiled.slides.length;
+  updateExportButtons();
+
+  const compiled = state.validCompiled;
+  const total = compiled.slides.length;
   if (state.currentSlide >= total) state.currentSlide = Math.max(0, total - 1);
 
-  const active = state.compiled.slides[state.currentSlide];
+  const active = compiled.slides[state.currentSlide];
   slideIndicator.textContent = active
-    ? `Slide ${state.currentSlide + 1} / ${total} · ${active.label}`
+    ? `${state.currentSlide + 1} / ${total} · ${active.label}`
     : 'No slides';
   slideSummary.textContent = `${total} slides · 2160×2700`;
 
-  if (state.view === 'single') {
-    stageCanvas.innerHTML = active ? `<div class="single-viewport">${active.html}</div>` : '';
+  if (state.view === 'single' || window.innerWidth <= 980) {
+    const w = getTargetSingleWidth();
+    const h = Math.round(w * (SLIDE_HEIGHT / SLIDE_WIDTH));
+    const scale = w / SLIDE_WIDTH;
+    stageCanvas.innerHTML = active
+      ? `<div class="single-viewport" style="width:${w}px;height:${h}px;">${active.html}</div>`
+      : '';
+    const slideEl = stageCanvas.querySelector('.single-viewport > .tldr-slide');
+    if (slideEl) slideEl.style.transform = `scale(${scale})`;
   } else {
-    stageCanvas.innerHTML = `<div class="grid-viewport">${state.compiled.slides
-      .map((s, idx) => `<div class="grid-card" data-jump="${idx}">${s.html}</div>`)
+    const cardW = 340;
+    const cardH = Math.round(cardW * (SLIDE_HEIGHT / SLIDE_WIDTH));
+    const scale = cardW / SLIDE_WIDTH;
+    stageCanvas.innerHTML = `<div class="grid-viewport">${compiled.slides
+      .map((s, idx) => `<div class="grid-card" data-jump="${idx}" style="width:${cardW}px;height:${cardH}px;">${s.html}</div>`)
       .join('')}</div>`;
     stageCanvas.querySelectorAll('.grid-card').forEach((card) => {
+      const inner = card.querySelector('.tldr-slide');
+      if (inner) inner.style.transform = `scale(${scale})`;
       card.addEventListener('click', () => {
         state.currentSlide = Number(card.dataset.jump);
         setView('single');
@@ -232,47 +302,52 @@ function escAttr(str = '') {
 }
 
 function renderEditor() {
-  paletteSelect.value = state.deck.palette || 'pop-editorial';
-  mascotSelect.value = state.deck.mascot || 'pebble';
+  syncDropdowns();
 
   if (state.tab === 'json') {
     editorPanel.innerHTML = `<textarea id="json-editor" class="json-area" spellcheck="false"></textarea>`;
     const ta = document.getElementById('json-editor');
-    ta.value = JSON.stringify(state.deck, null, 2);
+    // Always preserve raw draft text across tab switches!
+    ta.value = state.jsonDraft;
     ta.addEventListener('input', () => {
+      state.dirty = true;
+      state.jsonDraft = ta.value;
       try {
         const parsed = JSON.parse(ta.value);
-        state.deck = parsed;
-        paletteSelect.value = state.deck.palette || 'pop-editorial';
-        mascotSelect.value = state.deck.mascot || 'pebble';
-        renderStage();
+        applyCandidateDeck(parsed, { syncJsonDraft: false });
       } catch (err) {
-        validationStatus.className = 'status-err';
-        validationStatus.textContent = `✖ JSON: ${err.message}`;
+        state.isValid = false;
+        state.errorText = `JSON syntax: ${err.message}`;
+        renderStatusAndStage();
       }
     });
     return;
   }
 
-  const cover = state.deck.cover || { title: '', subtitle: '' };
-  const items = state.deck.items || [];
+  const deck = state.validDeck;
+  const cover = deck.cover || { eyebrow: '', title: '', subtitle: '' };
+  const items = deck.items || [];
 
   const coverBox = `
     <div class="card-box">
       <div class="card-box-head"><span>COVER SLIDE</span></div>
-      <div class="field">
-        <label>Headline</label>
-        <input id="cov-title" value="${escAttr(cover.title || '')}" />
-      </div>
       <div class="card-row-2">
         <div class="field">
-          <label>Subtitle</label>
-          <input id="cov-sub" value="${escAttr(cover.subtitle || '')}" />
+          <label>Eyebrow</label>
+          <input id="cov-eyebrow" value="${escAttr(cover.eyebrow || '')}" />
         </div>
         <div class="field">
           <label>Last Slide Footer</label>
-          <input id="cov-footer" value="${escAttr(state.deck.footer || '')}" />
+          <input id="cov-footer" value="${escAttr(deck.footer || '')}" />
         </div>
+      </div>
+      <div class="field">
+        <label>Headline (use Enter for line breaks)</label>
+        <textarea id="cov-title" rows="2">${escAttr(cover.title || '')}</textarea>
+      </div>
+      <div class="field">
+        <label>Subtitle</label>
+        <input id="cov-sub" value="${escAttr(cover.subtitle || '')}" />
       </div>
     </div>
   `;
@@ -287,7 +362,7 @@ function renderEditor() {
         <div class="card-box" data-idx="${idx}">
           <div class="card-box-head">
             <span>ITEM #${idx + 1}</span>
-            <button class="btn" data-remove="${idx}" style="padding:3px 8px;font-size:11px;">Remove</button>
+            <button class="btn" type="button" data-remove="${idx}" style="padding:3px 8px;font-size:11px;">Remove</button>
           </div>
           <div class="card-row-2">
             <div class="field">
@@ -315,20 +390,27 @@ function renderEditor() {
   editorPanel.innerHTML = `
     ${coverBox}
     ${itemsHtml}
-    <button id="btn-add-item" class="btn" style="width:100%;justify-content:center;">+ Add Card Item</button>
+    <button id="btn-add-item" class="btn" type="button" style="width:100%;justify-content:center;">+ Add Card Item</button>
   `;
 
+  const updateFromVisual = (mutateFn) => {
+    state.dirty = true;
+    const next = structuredClone(state.validDeck);
+    mutateFn(next);
+    applyCandidateDeck(next, { syncJsonDraft: true });
+  };
+
+  document.getElementById('cov-eyebrow').addEventListener('input', (e) => {
+    updateFromVisual((d) => { d.cover = { ...(d.cover || {}), eyebrow: e.target.value }; });
+  });
   document.getElementById('cov-title').addEventListener('input', (e) => {
-    state.deck.cover = { ...(state.deck.cover || {}), title: e.target.value };
-    renderStage();
+    updateFromVisual((d) => { d.cover = { ...(d.cover || {}), title: e.target.value }; });
   });
   document.getElementById('cov-sub').addEventListener('input', (e) => {
-    state.deck.cover = { ...(state.deck.cover || {}), subtitle: e.target.value };
-    renderStage();
+    updateFromVisual((d) => { d.cover = { ...(d.cover || {}), subtitle: e.target.value }; });
   });
   document.getElementById('cov-footer').addEventListener('input', (e) => {
-    state.deck.footer = e.target.value;
-    renderStage();
+    updateFromVisual((d) => { d.footer = e.target.value; });
   });
 
   editorPanel.querySelectorAll('.card-box[data-idx]').forEach((box) => {
@@ -336,35 +418,40 @@ function renderEditor() {
     box.querySelectorAll('[data-field]').forEach((input) => {
       input.addEventListener('input', (e) => {
         const field = e.target.dataset.field;
-        if (field === 'preset') {
-          state.deck.items[idx].visual = { ...(state.deck.items[idx].visual || {}), preset: e.target.value };
-        } else {
-          state.deck.items[idx][field] = e.target.value;
-        }
-        renderStage();
+        updateFromVisual((d) => {
+          if (field === 'preset') {
+            d.items[idx].visual = { ...(d.items[idx].visual || {}), preset: e.target.value };
+          } else {
+            d.items[idx][field] = e.target.value;
+          }
+        });
       });
     });
   });
 
   editorPanel.querySelectorAll('[data-remove]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (state.deck.items.length <= 1) return;
-      state.deck.items.splice(Number(btn.dataset.remove), 1);
+      if (state.validDeck.items.length <= 1) return;
+      updateFromVisual((d) => { d.items.splice(Number(btn.dataset.remove), 1); });
       renderEditor();
-      renderStage();
     });
   });
 
   document.getElementById('btn-add-item').addEventListener('click', () => {
-    const n = state.deck.items.length + 1;
-    state.deck.items.push({
-      tag: 'NEW TIP',
-      title: `Actionable point #${n}`,
-      body: 'Explain the concrete takeaway in one crisp sentence so readers immediately know how to apply it.',
-      visual: { preset: SCHEMATIC_PRESETS[(n - 1) % SCHEMATIC_PRESETS.length] },
+    if (state.validDeck.items.length >= 27) {
+      showToast('Maximum 27 items per deck.');
+      return;
+    }
+    const n = state.validDeck.items.length + 1;
+    updateFromVisual((d) => {
+      d.items.push({
+        tag: 'NEW POINT',
+        title: `Actionable point #${n}`,
+        body: 'Describe the concrete step and expected outcome in one sharp sentence.',
+        visual: { preset: SCHEMATIC_PRESETS[(n - 1) % SCHEMATIC_PRESETS.length] },
+      });
     });
     renderEditor();
-    renderStage();
   });
 }
 
@@ -372,66 +459,127 @@ function setView(view) {
   state.view = view;
   document.getElementById('btn-view-single').classList.toggle('btn-primary', view === 'single');
   document.getElementById('btn-view-grid').classList.toggle('btn-primary', view === 'grid');
-  renderStage();
+  renderStatusAndStage();
+}
+
+function openSaveModal(dataUrl, filename) {
+  const modal = document.getElementById('save-modal');
+  const img = document.getElementById('save-modal-img');
+  const dl = document.getElementById('save-modal-dl');
+  img.src = dataUrl;
+  dl.href = dataUrl;
+  dl.download = filename;
+  modal.classList.add('show');
 }
 
 async function exportSlidesPng(indices) {
-  const btnOne = document.getElementById('btn-export-one');
-  const btnAll = document.getElementById('btn-export-all');
-  btnOne.disabled = true;
-  btnAll.disabled = true;
+  if (!state.isValid || state.exporting) {
+    showToast('Fix validation errors before exporting.');
+    return;
+  }
+
+  // Freeze an immutable snapshot so mid-export edits cannot mix versions
+  const snapshotSlides = structuredClone(state.validCompiled.slides);
+  state.exporting = true;
+  updateExportButtons();
+
   try {
     showToast('Loading PNG renderer…');
     const { toPng } = await import('https://esm.sh/html-to-image@1.11.13');
     await document.fonts.ready;
 
+    let lastDataUrl = '';
+    let lastFilename = '';
+    const isCompactDevice = window.innerWidth <= 980;
+
     for (const idx of indices) {
-      const slide = state.compiled.slides[idx];
+      const slide = snapshotSlides[idx];
       if (!slide) continue;
-      showToast(`Exporting slide ${idx + 1} / ${state.compiled.slides.length}…`);
+      showToast(`Exporting slide ${idx + 1} / ${snapshotSlides.length}…`);
       exportSandbox.innerHTML = slide.html;
       const node = exportSandbox.firstElementChild;
       const dataUrl = await toPng(node, {
-        width: 1080,
-        height: 1350,
+        width: SLIDE_WIDTH,
+        height: SLIDE_HEIGHT,
         pixelRatio: 2,
         cacheBust: true,
       });
+      const filename = `tldr-strip-slide-${String(idx + 1).padStart(2, '0')}.png`;
+      lastDataUrl = dataUrl;
+      lastFilename = filename;
+
       const a = document.createElement('a');
-      a.download = `tldr-strip-slide-${String(idx + 1).padStart(2, '0')}.png`;
+      a.download = filename;
       a.href = dataUrl;
       a.click();
       await new Promise((r) => setTimeout(r, 220));
     }
+
+    if (isCompactDevice && indices.length === 1 && lastDataUrl) {
+      openSaveModal(lastDataUrl, lastFilename);
+    }
     showToast(`Exported ${indices.length} PNG(s) at 2160×2700!`);
   } catch (err) {
     console.error(err);
-    showToast(`Export error: ${err.message}. Tip: CLI renders offline cleanly.`);
+    showToast(`Export failed: ${err.message}`);
   } finally {
     exportSandbox.innerHTML = '';
-    btnOne.disabled = false;
-    btnAll.disabled = false;
+    state.exporting = false;
+    updateExportButtons();
+  }
+}
+
+function handlePaletteChange(value) {
+  const next = structuredClone(state.validDeck);
+  next.palette = value;
+  applyCandidateDeck(next, { syncJsonDraft: state.isValid });
+  if (state.tab === 'json' && state.isValid) renderEditor();
+}
+
+function handleMascotChange(value) {
+  const next = structuredClone(state.validDeck);
+  next.mascot = value;
+  applyCandidateDeck(next, { syncJsonDraft: state.isValid });
+  if (state.tab === 'json' && state.isValid) renderEditor();
+}
+
+function handleExampleSwitch(key) {
+  if (state.dirty && !confirm('Replace your current edits with this example?')) {
+    return;
+  }
+  const next = structuredClone(EXAMPLES[key] || EXAMPLES.en);
+  state.dirty = false;
+  state.currentSlide = 0;
+  exampleSelect.value = key;
+  exampleSelectMobile.value = key;
+  applyCandidateDeck(next, { syncJsonDraft: true });
+  renderEditor();
+}
+
+async function copyAiPrompt() {
+  try {
+    await navigator.clipboard.writeText(AI_PROMPT_TEMPLATE);
+    showToast('Copied AI prompt! Paste into ChatGPT / Claude / Gemini.');
+  } catch {
+    showToast('Clipboard blocked — copy from README or open in full browser.');
   }
 }
 
 // Wire controls
-paletteSelect.addEventListener('change', (e) => {
-  state.deck.palette = e.target.value;
-  if (state.tab === 'json') renderEditor();
-  renderStage();
-});
+paletteSelect.addEventListener('change', (e) => handlePaletteChange(e.target.value));
+paletteSelectMobile.addEventListener('change', (e) => handlePaletteChange(e.target.value));
+mascotSelect.addEventListener('change', (e) => handleMascotChange(e.target.value));
+mascotSelectMobile.addEventListener('change', (e) => handleMascotChange(e.target.value));
+exampleSelect.addEventListener('change', (e) => handleExampleSwitch(e.target.value));
+exampleSelectMobile.addEventListener('change', (e) => handleExampleSwitch(e.target.value));
 
-mascotSelect.addEventListener('change', (e) => {
-  state.deck.mascot = e.target.value;
-  if (state.tab === 'json') renderEditor();
-  renderStage();
-});
-
-exampleSelect.addEventListener('change', (e) => {
-  state.deck = structuredClone(EXAMPLES[e.target.value] || EXAMPLES.en);
-  state.currentSlide = 0;
-  renderEditor();
-  renderStage();
+btnToggleEditor.addEventListener('click', () => {
+  const open = sidebar.classList.toggle('mobile-open');
+  mobileExtraControls.style.display = open ? 'grid' : 'none';
+  btnToggleEditor.textContent = open ? 'Done' : 'Edit';
+  if (open) {
+    sidebar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 });
 
 document.querySelectorAll('.tab-btn').forEach((btn) => {
@@ -443,13 +591,13 @@ document.querySelectorAll('.tab-btn').forEach((btn) => {
 });
 
 document.getElementById('btn-prev').addEventListener('click', () => {
-  const total = state.compiled.slides.length;
+  const total = state.validCompiled.slides.length;
   state.currentSlide = (state.currentSlide - 1 + total) % total;
   setView('single');
 });
 
 document.getElementById('btn-next').addEventListener('click', () => {
-  const total = state.compiled.slides.length;
+  const total = state.validCompiled.slides.length;
   state.currentSlide = (state.currentSlide + 1) % total;
   setView('single');
 });
@@ -457,20 +605,27 @@ document.getElementById('btn-next').addEventListener('click', () => {
 document.getElementById('btn-view-single').addEventListener('click', () => setView('single'));
 document.getElementById('btn-view-grid').addEventListener('click', () => setView('grid'));
 
-document.getElementById('btn-copy-prompt').addEventListener('click', async () => {
-  await navigator.clipboard.writeText(AI_PROMPT_TEMPLATE);
-  showToast('Copied AI prompt! Paste into ChatGPT / Claude / Gemini.');
-});
+document.getElementById('btn-copy-prompt').addEventListener('click', copyAiPrompt);
+document.getElementById('btn-copy-prompt-mobile').addEventListener('click', copyAiPrompt);
 
-document.getElementById('btn-export-one').addEventListener('click', () => {
-  exportSlidesPng([state.currentSlide]);
-});
-
-document.getElementById('btn-export-all').addEventListener('click', () => {
-  const all = state.compiled.slides.map((_, i) => i);
+btnExportOne.addEventListener('click', () => exportSlidesPng([state.currentSlide]));
+btnExportAll.addEventListener('click', () => {
+  const all = state.validCompiled.slides.map((_, i) => i);
   exportSlidesPng(all);
 });
 
+document.getElementById('save-modal-close').addEventListener('click', () => {
+  document.getElementById('save-modal').classList.remove('show');
+});
+document.getElementById('save-modal').addEventListener('click', (e) => {
+  if (e.target.id === 'save-modal') e.target.classList.remove('show');
+});
+
+// Dynamically rescale preview whenever viewport width changes
+const ro = new ResizeObserver(() => renderStatusAndStage());
+ro.observe(stageCanvas);
+
 // Initial boot
+syncDropdowns();
 renderEditor();
-renderStage();
+renderStatusAndStage();

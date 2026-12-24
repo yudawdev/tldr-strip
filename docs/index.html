@@ -15,9 +15,10 @@
       --border: #2B303D;
       --text: #F4F5F7;
       --muted: #9AA1B2;
-      --accent: #FFD24A;
+      --accent: #FFE066;
       --accent-ink: #141414;
       --green: #34D399;
+      --amber: #FBBF24;
       --red: #FB7185;
     }
 
@@ -25,50 +26,76 @@
     html, body {
       margin: 0;
       padding: 0;
-      height: 100%;
+      min-height: 100%;
       background: var(--bg);
       color: var(--text);
       font-family: 'Space Grotesk', 'Noto Sans SC', -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     /* Top bar */
     .topbar {
-      height: 58px;
-      padding: 0 20px;
+      min-height: 56px;
+      padding: 8px 18px;
       background: var(--panel);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 700;
-      font-size: 17px;
+      font-size: 16px;
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
     .brand-badge {
       background: var(--accent);
       color: var(--accent-ink);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 6px;
       border: 2px solid #141414;
     }
+
+    .ext-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: 6px;
+    }
+
+    .ext-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.14s;
+    }
+    .ext-link:hover { color: var(--text); }
 
     .topbar-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     button, select, input, textarea {
@@ -80,40 +107,36 @@
       border: 1px solid var(--border);
       background: var(--panel-2);
       color: var(--text);
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
       transition: background 0.14s, border-color 0.14s, transform 0.08s;
     }
 
     .btn:hover { background: #262B38; border-color: #3D4557; }
     .btn:active { transform: translateY(1px); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
     .btn-primary {
       background: var(--accent);
       color: var(--accent-ink);
       border-color: var(--accent);
     }
-    .btn-primary:hover { background: #FFE07A; border-color: #FFE07A; }
+    .btn-primary:hover { background: #FFEA8A; border-color: #FFEA8A; }
 
-    /* Main Split Layout */
+    .mobile-only { display: none; }
+
+    /* Main Split Layout (Desktop) */
     .workspace {
       display: grid;
-      grid-template-columns: 440px minmax(0, 1fr);
-      height: calc(100vh - 58px);
-    }
-
-    @media (max-width: 980px) {
-      .workspace {
-        grid-template-columns: 1fr;
-        height: auto;
-      }
+      grid-template-columns: 430px minmax(0, 1fr);
+      height: calc(100vh - 56px);
     }
 
     /* Left Panel */
@@ -126,7 +149,7 @@
     }
 
     .controls-bar {
-      padding: 14px 16px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--border);
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -136,11 +159,12 @@
     .field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
+      min-width: 0;
     }
 
     .field label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-family: 'JetBrains Mono', monospace;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -150,11 +174,12 @@
     .field select,
     .field input,
     .field textarea {
+      width: 100%;
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 8px 10px;
+      padding: 7px 9px;
       font-size: 13px;
       outline: none;
     }
@@ -164,7 +189,7 @@
 
     .tabs {
       display: flex;
-      padding: 8px 16px 0;
+      padding: 6px 16px 0;
       gap: 6px;
       border-bottom: 1px solid var(--border);
     }
@@ -192,7 +217,7 @@
 
     .json-area {
       width: 100%;
-      min-height: calc(100vh - 280px);
+      min-height: 440px;
       background: var(--bg);
       color: #E2E8F0;
       border: 1px solid var(--border);
@@ -219,7 +244,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 11.5px;
       font-family: 'JetBrains Mono', monospace;
       color: var(--accent);
     }
@@ -233,7 +258,7 @@
     .status-strip {
       padding: 8px 16px;
       border-top: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 11.5px;
       font-family: 'JetBrains Mono', monospace;
       color: var(--muted);
       display: flex;
@@ -250,19 +275,20 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      min-width: 0;
       background:
-        radial-gradient(circle at 20% 20%, rgba(255, 210, 74, 0.05), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(143, 211, 255, 0.05), transparent 45%),
+        radial-gradient(circle at 20% 20%, rgba(255, 224, 102, 0.05), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(140, 224, 255, 0.05), transparent 45%),
         var(--bg);
     }
 
     .stage-toolbar {
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -282,28 +308,43 @@
       border-radius: 6px;
     }
 
+    .stale-banner {
+      display: none;
+      padding: 8px 16px;
+      background: rgba(251, 113, 133, 0.14);
+      border-bottom: 1px solid rgba(251, 113, 133, 0.35);
+      color: #FECDD3;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .stale-banner.show { display: block; }
+
+    .mobile-quick-bar {
+      display: none;
+      padding: 10px 14px 0;
+      gap: 8px;
+    }
+
     .stage-canvas {
       flex: 1;
-      overflow: auto;
-      padding: 28px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 24px 16px 32px;
       display: flex;
       align-items: flex-start;
       justify-content: center;
     }
 
     .single-viewport {
-      width: 486px;
-      height: 607.5px;
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 68px rgba(0, 0, 0, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.14);
       position: relative;
       flex-shrink: 0;
     }
 
     .single-viewport > .tldr-slide {
-      transform: scale(0.45);
       transform-origin: top left;
     }
 
@@ -311,28 +352,26 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 24px;
+      gap: 20px;
       max-width: 1400px;
+      width: 100%;
     }
 
     .grid-card {
-      width: 345.6px;
-      height: 432px;
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.12);
       cursor: pointer;
       transition: transform 0.15s, border-color 0.15s;
     }
 
     .grid-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-color: var(--accent);
     }
 
     .grid-card > .tldr-slide {
-      transform: scale(0.32);
       transform-origin: top left;
     }
 
@@ -345,16 +384,52 @@
       z-index: -1;
     }
 
+    /* Mobile / In-app browser save modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 14, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      max-width: 420px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+    .modal-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .modal-tip {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: 18px;
+      right: 18px;
       background: #141414;
       color: #FFFFFF;
       border: 1px solid var(--accent);
-      padding: 10px 16px;
+      padding: 10px 14px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
       opacity: 0;
@@ -362,30 +437,94 @@
       transition: opacity 0.18s, transform 0.18s;
       pointer-events: none;
       z-index: 99;
+      max-width: calc(100vw - 36px);
     }
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Mobile-First Responsive Layout (Preview above the fold, zero clipping) */
+    @media (max-width: 980px) {
+      .desktop-only { display: none !important; }
+      .mobile-only { display: inline-flex; }
+
+      .topbar {
+        padding: 8px 12px;
+        gap: 8px;
+      }
+
+      .brand-badge { display: none; }
+      .ext-links { margin-left: 2px; gap: 8px; }
+      .ext-link-author { display: none; }
+
+      .workspace {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: calc(100vh - 56px);
+      }
+
+      .stage {
+        order: 0;
+        overflow: visible;
+      }
+
+      .mobile-quick-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stage-toolbar {
+        padding: 10px 14px;
+      }
+
+      .stage-canvas {
+        padding: 14px 14px 24px;
+        overflow: visible;
+      }
+
+      .sidebar {
+        order: 1;
+        border-right: none;
+        border-top: 1px solid var(--border);
+        display: none;
+      }
+      .sidebar.mobile-open {
+        display: flex;
+      }
+
+      .json-area {
+        min-height: 280px;
+      }
+    }
   </style>
   <style id="tldr-core-styles"></style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <span>tldr-strip</span>
-      <span class="brand-badge">4:5 VISUAL TL;DR</span>
+    <div class="brand-group">
+      <div class="brand">
+        <span>tldr-strip</span>
+        <span class="brand-badge">4:5 VISUAL TL;DR</span>
+      </div>
+      <nav class="ext-links" aria-label="Project links">
+        <a class="ext-link" href="https://github.com/yudawdev/tldr-strip" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="ext-link ext-link-author" href="https://x.com/little_midas" target="_blank" rel="noopener noreferrer">by @little_midas ↗</a>
+      </nav>
     </div>
+
     <div class="topbar-actions">
-      <select id="example-select" class="btn" aria-label="Load example">
-        <option value="en">Example: AI Workflow Tips (EN)</option>
-        <option value="zh">Example: AI 效率技巧 (中文)</option>
+      <select id="example-select" class="btn desktop-only" aria-label="Load example">
+        <option value="en">Example: Pre-Ship Checks (EN)</option>
+        <option value="zh">Example: AI 工程习惯 (中文)</option>
       </select>
-      <button id="btn-copy-prompt" class="btn" title="Copy prompt for ChatGPT / Claude / Gemini">Copy AI Prompt</button>
-      <button id="btn-export-one" class="btn">Export Slide PNG</button>
-      <button id="btn-export-all" class="btn btn-primary">Export All PNGs</button>
+      <button id="btn-copy-prompt" class="btn desktop-only" title="Copy prompt for ChatGPT / Claude / Gemini">Copy AI Prompt</button>
+      <button id="btn-toggle-editor" class="btn mobile-only" type="button">Edit</button>
+      <button id="btn-export-one" class="btn btn-primary" type="button">Save PNG</button>
+      <button id="btn-export-all" class="btn desktop-only" type="button">Export All PNGs</button>
     </div>
   </header>
 
   <main class="workspace">
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
       <div class="controls-bar">
         <div class="field">
           <label for="palette-select">Palette</label>
@@ -394,44 +533,84 @@
         <div class="field">
           <label for="mascot-select">Mascot</label>
           <select id="mascot-select">
-            <option value="pebble">Pebble (Bean Buddy)</option>
-            <option value="pip">Pip (Sticky Note)</option>
             <option value="bot">Bot (Pocket CRT)</option>
+            <option value="pip">Pip (Sticky Note)</option>
+            <option value="pebble">Pebble (Bean Buddy)</option>
             <option value="none">None (Pure Diagrams)</option>
           </select>
         </div>
       </div>
 
+      <div class="controls-bar mobile-only" style="display:none;" id="mobile-extra-controls">
+        <div class="field">
+          <label for="example-select-mobile">Example</label>
+          <select id="example-select-mobile">
+            <option value="en">Pre-Ship Checks (EN)</option>
+            <option value="zh">AI 工程习惯 (中文)</option>
+          </select>
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <button id="btn-copy-prompt-mobile" class="btn" type="button" style="justify-content:center;">Copy AI Prompt</button>
+        </div>
+      </div>
+
       <div class="tabs">
-        <button class="tab-btn active" data-tab="visual">Visual Editor</button>
-        <button class="tab-btn" data-tab="json">JSON Spec</button>
+        <button class="tab-btn active" type="button" data-tab="visual">Visual Editor</button>
+        <button class="tab-btn" type="button" data-tab="json">JSON Spec</button>
       </div>
 
       <div class="editor-scroll" id="editor-panel"></div>
 
       <div class="status-strip">
         <span id="validation-status" class="status-ok">✓ Valid deck</span>
-        <span id="slide-summary">4 slides · 2160×2700</span>
+        <span id="slide-summary">3 slides · 2160×2700</span>
       </div>
     </aside>
 
-    <section class="stage">
+    <section class="stage" id="stage">
+      <div class="mobile-quick-bar" aria-label="Quick style controls">
+        <select id="palette-select-mobile" class="btn" aria-label="Palette"></select>
+        <select id="mascot-select-mobile" class="btn" aria-label="Mascot">
+          <option value="bot">Mascot: Bot</option>
+          <option value="pip">Mascot: Pip</option>
+          <option value="pebble">Mascot: Pebble</option>
+          <option value="none">Mascot: None</option>
+        </select>
+      </div>
+
       <div class="stage-toolbar">
         <div class="stage-nav">
-          <button id="btn-prev" class="btn">← Prev</button>
-          <span id="slide-indicator" class="slide-pill">Slide 1 / 4 · Cover</span>
-          <button id="btn-next" class="btn">Next →</button>
+          <button id="btn-prev" class="btn" type="button">← Prev</button>
+          <span id="slide-indicator" class="slide-pill">1 / 3 · Cover</span>
+          <button id="btn-next" class="btn" type="button">Next →</button>
         </div>
-        <div class="stage-nav">
-          <button id="btn-view-single" class="btn btn-primary">Carousel</button>
-          <button id="btn-view-grid" class="btn">All Slides</button>
+        <div class="stage-nav desktop-only">
+          <button id="btn-view-single" class="btn btn-primary" type="button">Carousel</button>
+          <button id="btn-view-grid" class="btn" type="button">All Slides</button>
         </div>
       </div>
+
+      <div id="stale-banner" class="stale-banner" role="alert">
+        Invalid deck — preview paused on last valid snapshot. Fix errors before exporting.
+      </div>
+
       <div class="stage-canvas" id="stage-canvas"></div>
     </section>
   </main>
 
   <div id="export-sandbox" aria-hidden="true"></div>
+
+  <div id="save-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Saved slide preview">
+    <div class="modal-box">
+      <img id="save-modal-img" alt="Rendered 4:5 slide PNG" />
+      <p class="modal-tip">PNG exported (2160×2700). On mobile or in-app browsers, long-press the image above to save to Photos.</p>
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <a id="save-modal-dl" class="btn btn-primary" download="tldr-strip-slide.png">Download File</a>
+        <button id="save-modal-close" class="btn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script type="module" src="./studio.js"></script>

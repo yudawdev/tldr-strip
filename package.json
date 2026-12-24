@@ -1,9 +1,17 @@
 {
   "name": "tldr-strip",
-  "version": "0.1.0",
-  "description": "Turn any article, thread, or doc into bold color-block 4:5 visual TL;DR carousels with crisp vector illustrations. Zero-dependency CLI + Agent Skill + static Web Studio.",
+  "version": "0.1.1",
+  "description": "Turn any article, thread, or doc into bold color-block 4:5 visual TL;DR carousels with crisp vector illustrations. Agent Skill + zero-install CLI + static Web Studio.",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://yudawdev.github.io/tldr-strip/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yudawdev/tldr-strip.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yudawdev/tldr-strip/issues"
+  },
   "keywords": [
     "tldr",
     "carousel",
@@ -13,6 +21,16 @@
     "claude-code",
     "svg",
     "social-cards"
+  ],
+  "files": [
+    "bin/",
+    "src/",
+    "docs/",
+    "examples/",
+    "skills/",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
   ],
   "bin": {
     "tldr-strip": "./bin/tldr-strip.mjs"
@@ -26,10 +44,10 @@
   },
   "scripts": {
     "sync:web": "node scripts/sync-docs.mjs",
-    "demo": "node bin/tldr-strip.mjs render examples/ai-workflow-tips.json --out docs/assets/demo-en && node bin/tldr-strip.mjs render examples/zh-claude-tips.json --out docs/assets/demo-zh",
-    "validate:examples": "node bin/tldr-strip.mjs validate examples/ai-workflow-tips.json && node bin/tldr-strip.mjs validate examples/zh-claude-tips.json"
+    "demo": "node bin/tldr-strip.mjs render examples/ship-checklist.json --out docs/assets/demo-en && node bin/tldr-strip.mjs render examples/zh-agent-habits.json --out docs/assets/demo-zh && node scripts/gen-social-preview.mjs",
+    "validate:examples": "node bin/tldr-strip.mjs validate examples/ship-checklist.json && node bin/tldr-strip.mjs validate examples/zh-agent-habits.json"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.0.0"
   }
 }

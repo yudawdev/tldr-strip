@@ -133,6 +133,7 @@ export async function captureSlides({
   outDir,
   includeFull = false,
   chromePath,
+  noSandbox = false,
 }) {
   const binary = chromePath || findChromeBinary();
   if (!binary) {
@@ -142,7 +143,7 @@ export async function captureSlides({
   }
 
   if (typeof WebSocket === 'undefined') {
-    throw new Error('Node >= 22 (with built-in WebSocket) is required for zero-dep CDP capture.');
+    throw new Error('Node >= 22 (with built-in WebSocket) is required for CLI PNG capture. Use --html-only on Node 18–21.');
   }
 
   const workDir = mkdtempSync(join(tmpdir(), 'tldr-strip-'));
@@ -151,22 +152,21 @@ export async function captureSlides({
   writeFileSync(htmlPath, captureHtml, 'utf8');
 
   const port = await getFreePort();
-  const chrome = spawn(
-    binary,
-    [
-      `--remote-debugging-port=${port}`,
-      '--headless=new',
-      '--disable-gpu',
-      '--no-sandbox',
-      '--disable-dev-shm-usage',
-      '--hide-scrollbars',
-      '--no-first-run',
-      '--no-default-browser-check',
-      `--user-data-dir=${profileDir}`,
-      'about:blank',
-    ],
-    { stdio: 'ignore' }
-  );
+  const chromeArgs = [
+    `--remote-debugging-port=${port}`,
+    '--headless=new',
+    '--disable-gpu',
+    '--disable-dev-shm-usage',
+    '--hide-scrollbars',
+    '--no-first-run',
+    '--no-default-browser-check',
+    `--user-data-dir=${profileDir}`,
+    'about:blank',
+  ];
+  if (noSandbox || process.env.TLDR_STRIP_NO_SANDBOX === '1') {
+    chromeArgs.splice(3, 0, '--no-sandbox');
+  }
+  const chrome = spawn(binary, chromeArgs, { stdio: 'ignore' });
 
   let client;
   const outputs = [];

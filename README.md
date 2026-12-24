@@ -1,88 +1,60 @@
 # tldr-strip
 
-**Turn any article, X thread, PDF, or changelog into bold color-block 4:5 visual TL;DR carousels (`2160×2700` crisp vector PNGs).**
+**Turn articles, threads, or engineering notes into crisp 4:5 color-block visual TL;DR carousels (`2160×2700` vector-rendered PNGs).**
 
-Zero blurry AI-generated text. Zero `npm install` bloat. Works three ways out of the box:
-1. **Agent Skill (`SKILL.md`)** — Drop into Claude Code, Codex, Cursor, Windsurf, or Antigravity so your agent distills long reads and draws custom flat-vector diagrams automatically.
-2. **Zero-Install CLI** — Zero npm runtime dependencies; renders pixel-sharp `2160×2700` (4:5) PNG slides + interactive HTML previews directly via local Chrome/Chromium.
-3. **Live Web Studio** — Try it right in your browser at **[yudawdev.github.io/tldr-strip](https://yudawdev.github.io/tldr-strip/)**: paste JSON (or copy a 1-click AI prompt), tweak palettes/mascots live, and export PNGs with zero backend.
+👉 **[Try the Live Web Studio](https://yudawdev.github.io/tldr-strip/)** · **[MIT License](LICENSE)** · Built by **[@little_midas](https://x.com/little_midas)**
 
-> Visual layout inspired by [@IzzyOzen's awesome visual TL;DR summary format on X](https://x.com/IzzyOzen/status/2135927345211130243) — rebuilt from scratch as an open-source, customizable HTML + SVG engine with original switchable mascots, multi-palette themes, and EN/CJK bilingual typography.
+```bash
+# Install as an Agent Skill (Claude Code / Codex / Cursor / Antigravity)
+npx skills add yudawdev/tldr-strip
+```
+
+| Cover (Slide 1) | Cards 1–3 (Slide 2) | Cards 4–6 (Slide 3) |
+| :---: | :---: | :---: |
+| ![Cover](docs/assets/demo-en/slide-01.png) | ![Slide 2](docs/assets/demo-en/slide-02.png) | ![Slide 3](docs/assets/demo-en/slide-03.png) |
 
 ---
 
-## Showcase
+## Three Ways to Use It
 
-| Cover (Slide 1) | Tips 1–3 (Slide 2) | Tips 4–6 (Slide 3) | Tips 7–9 (Slide 4) |
-| :---: | :---: | :---: | :---: |
-| ![Cover](docs/assets/demo-en/slide-01.png) | ![Slide 2](docs/assets/demo-en/slide-02.png) | ![Slide 3](docs/assets/demo-en/slide-03.png) | ![Slide 4](docs/assets/demo-en/slide-04.png) |
+1. **Live Web Studio** — Open [yudawdev.github.io/tldr-strip](https://yudawdev.github.io/tldr-strip/) on desktop or mobile. Click **Copy AI Prompt**, paste any article into ChatGPT/Claude/Gemini, paste the returned JSON back, switch themes/mascots live, and export `2160×2700` PNGs (loads Google Fonts & `html-to-image` on demand in the browser).
+2. **Agent Skill (`SKILL.md`)** — Run `npx skills add yudawdev/tldr-strip`, then ask your coding agent to turn any document into a 6–27 card carousel.
+3. **Zero-Install Node CLI** — Zero npm runtime dependencies. Uses local Chrome/Chromium CDP on **Node.js >= 22** (or `--html-only` on **Node.js >= 18**).
 
-Also works cleanly with **Chinese / CJK typography** out of the box:
+```bash
+# Render the included English example (3 slides @ 2160x2700)
+node bin/tldr-strip.mjs render examples/ship-checklist.json --out ./out
 
-| 中文封面 (Pip 便利贴角色) | 内容页示例 |
+# Override palette & mascot, plus export a combined vertical strip
+node bin/tldr-strip.mjs render examples/ship-checklist.json \
+  --palette neo-brutal --mascot pebble --full --out ./out-brutal
+
+# Validate schema, colors, and word budgets
+node bin/tldr-strip.mjs validate examples/ship-checklist.json
+
+# Launch the Web Studio locally
+node bin/tldr-strip.mjs studio
+```
+
+---
+
+## Bilingual CJK Support
+
+| 中文封面 (`matcha-print` + `pip`) | 内容页示例 |
 | :---: | :---: |
 | ![ZH Cover](docs/assets/demo-zh/slide-01.png) | ![ZH Slide 2](docs/assets/demo-zh/slide-02.png) |
 
 ---
 
-## Why HTML + Inline SVG Beats AI Image Generators for Carousels
+## Key Features & Safety Boundaries
 
-- **100% razor-sharp typography**: Condensed display headlines, hanging-indent numbering, monospace pills, and clean EN/CJK line wrapping—zero garbled letters.
-- **Continuous scroll-teaser edge**: Every 4:5 slide peeks the exact background color of the next slide's first band at the bottom, naturally pulling readers to swipe.
-- **Consistent flat-pop illustration grammar**: 12 built-in parameterized thick-stroke SVG schematics **plus** bespoke agent-authored `customSvg` with a `{{MASCOT:x,y,scale,mood,pose}}` macro.
-- **Original switchable mascots**: `pebble` (gummy-bean buddy), `pip` (folded sticky-note buddy), `bot` (retro pocket-CRT), or `none` (pure minimal diagrams).
-- **4 curated color systems**: `pop-editorial`, `neo-brutal`, `matcha-print`, `mono-ink`.
+- **Deterministic HTML + Inline SVG**: Crisp condensed display headings, hanging-indent numbering, monospace tags, and clean EN/CJK line wrapping.
+- **4 Curated Palettes**: `studio-pop` (default), `neo-brutal`, `matcha-print`, `mono-ink`.
+- **4 Original Mascot Modes**: `bot` (pocket CRT), `pip` (folded sticky note), `pebble` (gummy bean), or `none` (pure diagrams).
+- **12 Structured Schematic Presets**: `binder` · `panel` · `hub` · `scanner` · `transform` · `terminal` · `media` · `highlight` · `checklist` · `flow` · `bars` · `split`.
+- **Safe-by-Default Input Contract**: Public Web Studio only accepts validated declarative JSON and 6-digit hex colors (raw `customSvg` is disabled in the browser and strictly opt-in via `--allow-custom-svg` for trusted local CLI runs). Invalid decks disable export so stale slides are never silently downloaded.
 
----
-
-## Quick Start
-
-### 1. Use as an Agent Skill (Claude Code / Codex / Cursor / Antigravity)
-
-Install via [`skills`](https://skills.sh):
-
-```bash
-npx skills add yudawdev/tldr-strip
-```
-
-Or copy `SKILL.md` (and `bin/` + `src/`) into your project or `~/.claude/skills/tldr-strip/`. Then simply ask your agent:
-
-> "Use tldr-strip to turn this article into a 9-tip 4:5 visual summary carousel."
-
-### 2. Use the Zero-Install CLI
-
-Requires **Node.js >= 22** (or >= 18 for `--html-only`) and a local Chrome / Chromium / Edge / Brave install. **No `npm install` or third-party runtime packages needed.**
-
-```bash
-# Render the included English 9-tip showcase (4 slides @ 2160x2700)
-node bin/tldr-strip.mjs render examples/ai-workflow-tips.json --out ./out
-
-# Switch palette & mascot on the fly
-node bin/tldr-strip.mjs render examples/ai-workflow-tips.json \
-  --palette neo-brutal \
-  --mascot bot \
-  --full \
-  --out ./out-brutal
-
-# Lint word budgets & schema before rendering
-node bin/tldr-strip.mjs validate examples/ai-workflow-tips.json
-
-# Scaffold a new deck
-node bin/tldr-strip.mjs init my-deck.json
-```
-
-### 3. Use the Live Web Studio
-
-Try it immediately online: **[https://yudawdev.github.io/tldr-strip/](https://yudawdev.github.io/tldr-strip/)**
-
-Or run locally:
-
-```bash
-node bin/tldr-strip.mjs studio
-# Open http://127.0.0.1:4173
-```
-
-Non-technical users can click **Copy AI Prompt**, paste any article into ChatGPT/Claude/Gemini, paste the returned JSON back into the studio, and export `2160×2700` PNG slides in seconds (browser export loads Google Fonts & `html-to-image` on demand).
+> Visual format inspired by the color-block carousel concept shared by [@IzzyOzen](https://x.com/IzzyOzen/status/2135927345211130243), built from scratch as an independent HTML + SVG rendering engine with original palettes, mascots, layout structure, and example content.
 
 ---
 
@@ -90,42 +62,25 @@ Non-technical users can click **Copy AI Prompt**, paste any article into ChatGPT
 
 ```json
 {
-  "palette": "pop-editorial",
-  "mascot": "pebble",
+  "palette": "studio-pop",
+  "mascot": "bot",
   "footer": "MADE WITH TLDR-STRIP",
   "cover": {
-    "title": "9 crisp AI habits that save hours every week",
-    "subtitle": "9 best workflows, TL;DR"
+    "eyebrow": "SOLO BUILDER FIELD NOTES",
+    "title": "6 pre-ship checks\nthat save launches",
+    "subtitle": "Before you post the link"
   },
   "items": [
     {
-      "tag": "LOCAL MODELS",
-      "title": "Run open models offline",
-      "body": "Keep private notes and quick drafts local on a 16 GB laptop—zero cloud latency, zero token bills.",
+      "tag": "MOBILE FIRST",
+      "title": "Open your demo on a 390px phone",
+      "body": "Most launch traffic clicks from a mobile feed. Make sure the core output appears above the fold with zero clipping.",
       "visual": {
-        "preset": "terminal",
-        "props": {
-          "cmd": "$ ollama run",
-          "sub": "gemma4:12b",
-          "badge": "OFFLINE OK"
-        }
+        "preset": "scanner",
+        "props": { "label": "390px OK" }
       }
     }
   ]
-}
-```
-
-### Built-in Schematic Presets (`visual.preset`)
-
-`binder` · `panel` · `hub` · `scanner` · `transform` · `terminal` · `media` · `highlight` · `checklist` · `flow` · `bars` · `split`
-
-### Bespoke Agent SVG (`visual.customSvg`)
-
-For domain-specific illustrations, pass inner SVG elements inside `visual.customSvg` (`viewBox="0 0 380 300"`) and drop the active mascot anywhere with `{{MASCOT:x,y,scale,mood,pose}}`:
-
-```json
-"visual": {
-  "customSvg": "{{MASCOT:76,88,0.9,happy,point-right}}<rect x=\"150\" y=\"50\" width=\"190\" height=\"190\" rx=\"20\" fill=\"#FFFFFF\" stroke=\"#141414\" stroke-width=\"6\"/>"
 }
 ```
 
@@ -133,18 +88,12 @@ For domain-specific illustrations, pass inner SVG elements inside `visual.custom
 
 ## 中文快速上手
 
-**`tldr-strip`** 是一个零依赖的开源可视化 TL;DR 长卷/轮播图生成工具（支持 Agent Skill + CLI + 纯前端网页 Studio）：
-
-1. **给 AI 编程工具装 Skill**：支持 Claude Code / Codex / Cursor / Antigravity，丢给它任意长文、推文或笔记即可自动提炼成 6–27 条高对比 4:5 撞色图卡并渲染出 `2160×2700` 高清 PNG。
-2. **直接命令行出图**（无需 `npm install`）：
-   ```bash
-   node bin/tldr-strip.mjs render examples/zh-claude-tips.json --out ./out-zh
-   ```
-3. **打开网页端在线玩**：
-   ```bash
-   node bin/tldr-strip.mjs studio
-   ```
-   或者开启 GitHub Pages（指向 `/docs`）直接把在线链接分享给大家——点一下「Copy AI Prompt」丢给任意大模型，贴回 JSON 就能一键导出全套高清图卡。
+- **网页直用（手机/电脑均可）**：打开 [yudawdev.github.io/tldr-strip](https://yudawdev.github.io/tldr-strip/) → 切配色与角色 → 点「Copy AI Prompt」让任意大模型把长文转成 JSON → 贴回导出 4:5 高清 PNG。
+- **安装 Agent Skill**：`npx skills add yudawdev/tldr-strip`
+- **命令行出图（无需 `npm install`）**：
+  ```bash
+  node bin/tldr-strip.mjs render examples/zh-agent-habits.json --out ./out-zh
+  ```
 
 ---
 

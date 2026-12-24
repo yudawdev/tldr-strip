@@ -28,14 +28,16 @@ Usage:
   tldr-strip studio [--port 4173]           Launch local Web Studio
 
 Render options:
-  --out <dir>         Output directory (default: ./out)
-  --palette <id>      Override palette (${Object.keys(PALETTES).join(' | ')})
-  --mascot <pack>     Override mascot (${MASCOT_PACKS.join(' | ')})
-  --scale <n>         Device pixel ratio: 1 = 1080x1350, 2 = 2160x2700 (default: 2)
-  --full              Also export full-strip.png (vertical combined poster)
-  --html-only         Skip Chrome PNG capture and only write preview.html
-  --no-fonts          Offline mode (skip Google Fonts CDN links)
-  --chrome <path>     Explicit Chrome/Chromium binary path
+  --out <dir>           Output directory (default: ./out)
+  --palette <id>        Override palette (${Object.keys(PALETTES).join(' | ')})
+  --mascot <pack>       Override mascot (${MASCOT_PACKS.join(' | ')})
+  --scale <n>           Device pixel ratio: 1 = 1080x1350, 2 = 2160x2700 (default: 2)
+  --full                Also export full-strip.png (vertical combined poster)
+  --html-only           Skip Chrome PNG capture and only write preview.html
+  --no-fonts            Offline mode (skip Google Fonts CDN links)
+  --allow-custom-svg    Allow trusted customSvg blocks in local decks (off by default)
+  --no-sandbox          Pass --no-sandbox to Chrome (only for root/container CI)
+  --chrome <path>       Explicit Chrome/Chromium binary path
 `);
 }
 
@@ -85,7 +87,8 @@ async function cmdRender(inputPath, flags) {
   if (flags.palette) deck.palette = flags.palette;
   if (flags.mascot) deck.mascot = flags.mascot;
 
-  const check = validateDeck(deck);
+  const allowCustomSvg = Boolean(flags['allow-custom-svg']);
+  const check = validateDeck(deck, { allowCustomSvg });
   for (const w of check.warnings) console.warn(`  [warn] ${w}`);
   if (!check.valid) {
     for (const e of check.errors) console.error(`  [error] ${e}`);
@@ -96,8 +99,8 @@ async function cmdRender(inputPath, flags) {
   mkdirSync(outDir, { recursive: true });
 
   const includeFonts = !flags['no-fonts'];
-  const compiled = compileDeck(deck);
-  const previewHtml = renderDocument(deck, { mode: 'slides', includeFonts });
+  const compiled = compileDeck(deck, { allowCustomSvg });
+  const previewHtml = renderDocument(deck, { mode: 'slides', includeFonts, allowCustomSvg });
   const previewPath = join(outDir, 'preview.html');
   writeFileSync(previewPath, previewHtml, 'utf8');
   console.log(`✓ Wrote preview: ${previewPath} (${compiled.slides.length} slides)`);
@@ -106,7 +109,7 @@ async function cmdRender(inputPath, flags) {
     return;
   }
 
-  const captureHtml = renderDocument(deck, { mode: 'capture', includeFonts });
+  const captureHtml = renderDocument(deck, { mode: 'capture', includeFonts, allowCustomSvg });
   const scale = Math.max(1, Math.min(3, Number(flags.scale || 2)));
   console.log(`… Capturing ${compiled.slides.length} PNG slides at ${1080 * scale}×${1350 * scale} (@${scale}x)...`);
   const files = await captureSlides({
@@ -116,6 +119,7 @@ async function cmdRender(inputPath, flags) {
     outDir,
     includeFull: Boolean(flags.full),
     chromePath: flags.chrome,
+    noSandbox: Boolean(flags['no-sandbox']),
   });
 
   for (const f of files) {
@@ -123,13 +127,13 @@ async function cmdRender(inputPath, flags) {
   }
 }
 
-function cmdValidate(inputPath) {
+function cmdValidate(inputPath, flags) {
   if (!inputPath) {
     console.error('Error: Missing <deck.json> path.');
     process.exit(1);
   }
   const deck = loadDeck(inputPath);
-  const result = validateDeck(deck);
+  const result = validateDeck(deck, { allowCustomSvg: Boolean(flags['allow-custom-svg']) });
   for (const w of result.warnings) console.warn(`⚠  ${w}`);
   for (const e of result.errors) console.error(`✖  ${e}`);
   if (result.valid) {
@@ -146,7 +150,7 @@ function cmdInit(targetPath = 'deck.json') {
     console.error(`Error: ${dest} already exists.`);
     process.exit(1);
   }
-  const sample = readFileSync(join(ROOT_DIR, 'examples', 'ai-workflow-tips.json'), 'utf8');
+  const sample = readFileSync(join(ROOT_DIR, 'examples', 'ship-checklist.json'), 'utf8');
   writeFileSync(dest, sample, 'utf8');
   console.log(`✓ Created starter deck at ${dest}`);
   console.log(`  Next: tldr-strip render ${targetPath} --out ./out`);
@@ -194,7 +198,7 @@ async function main() {
   }
 
   if (cmd === 'render') await cmdRender(args[1], flags);
-  else if (cmd === 'validate') cmdValidate(args[1]);
+  else if (cmd === 'validate') cmdValidate(args[1], flags);
   else if (cmd === 'init') cmdInit(args[1]);
   else if (cmd === 'studio') cmdStudio(flags);
   else {

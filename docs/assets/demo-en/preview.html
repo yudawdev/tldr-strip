@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>9 crisp AI habits that save hours every week — tldr-strip</title>
+<title>6 pre-ship checks
+that save launches — tldr-strip</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@600;700&family=Noto+Sans+SC:wght@500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   
@@ -23,75 +24,111 @@
       flex-shrink: 0;
     }
 
-    /* ── Cover Slide ───────────────────────────── */
+    /* ── Cover Slide (Studio Editorial Split) ──── */
     .cover-top {
-      flex: 0 0 1010px;
-      padding: 68px 68px 0 68px;
+      flex: 0 0 980px;
+      padding: 64px 68px 48px 68px;
       position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: space-between;
+    }
+
+    .cover-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 8px 18px;
+      border-radius: 12px;
+      border: 4px solid #141414;
+      font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     .cover-title {
       font-family: 'Anton', 'Noto Sans SC', Impact, 'Arial Narrow', sans-serif;
       font-weight: 900;
-      font-size: 128px;
+      font-size: 124px;
       line-height: 1.04;
       letter-spacing: -0.01em;
       max-width: 820px;
       white-space: pre-line;
       text-wrap: balance;
       word-break: break-word;
+      margin-top: 28px;
+      margin-bottom: auto;
     }
 
     .cover-title.is-cjk {
       font-family: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
-      font-size: 104px;
+      font-size: 102px;
       line-height: 1.18;
       letter-spacing: -0.02em;
     }
 
     .cover-mascot {
       position: absolute;
-      right: 68px;
-      bottom: -8px;
+      right: 64px;
+      bottom: 24px;
       width: 240px;
       height: 290px;
       pointer-events: none;
     }
 
     .cover-bottom {
-      flex: 0 0 296px;
-      padding: 36px 56px 14px 56px;
+      flex: 0 0 322px;
+      padding: 34px 64px 28px 64px;
+      border-top: 5px solid #141414;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cover-bottom-copy {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
     }
 
     .cover-subtitle {
       font-family: 'Anton', 'Noto Sans SC', Impact, sans-serif;
       font-weight: 900;
-      font-size: 58px;
-      line-height: 1.04;
+      font-size: 56px;
+      line-height: 1.06;
       letter-spacing: -0.005em;
     }
 
     .cover-subtitle.is-cjk {
       font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
-      font-size: 48px;
+      font-size: 46px;
     }
 
-    .cover-parade {
-      width: 100%;
-      margin-top: 8px;
+    .cover-meta {
+      font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+
+    .cover-squad {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
     }
 
     /* ── Teaser / Footer Edge ─────────────────── */
     .teaser-strip {
-      flex: 1 0 44px;
-      min-height: 44px;
+      flex: 1 0 48px;
+      min-height: 48px;
       width: 100%;
+      border-top: 4px solid #141414;
       display: flex;
       align-items: center;
       justify-content: flex-end;
@@ -104,10 +141,10 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
-    /* ── Content Bands (3 per 4:5 slide) ──────── */
+    /* ── Content Bands (locked to 3 per 4:5 slide) ── */
     .bands-stack {
       display: flex;
       flex-direction: column;
@@ -175,7 +212,7 @@
     .band-num {
       font-family: 'Anton', Impact, sans-serif;
       font-size: 56px;
-      line-height: 0.98;
+      line-height: 1.04;
       font-variant-numeric: tabular-nums;
     }
 
@@ -207,22 +244,6 @@
       display: block;
       overflow: visible;
     }
-
-    /* Full continuous strip mode */
-    .tldr-full-strip {
-      width: 1080px;
-      display: flex;
-      flex-direction: column;
-      background: #141414;
-      overflow: hidden;
-    }
-
-    .tldr-full-strip .tldr-slide-cover-only {
-      width: 1080px;
-      height: 1306px;
-      display: flex;
-      flex-direction: column;
-    }
   
   body {
     background: #111215;
@@ -237,7 +258,9 @@
   .preview-bar {
     display: flex;
     align-items: center;
-    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
     font-size: 14px;
     color: #A1A1AA;
   }
@@ -266,604 +289,410 @@
 </head>
 <body>
   <div class="preview-bar">
-    <strong>9 crisp AI habits that save hours every week</strong>
+    <strong>6 pre-ship checks
+that save launches</strong>
     <span>•</span>
-    <span>4 slides (4:5 · 2160×2700 @2x)</span>
+    <span>3 slides (4:5 · 2160×2700 @2x)</span>
     <span>•</span>
-    <span>Palette: Pop Editorial</span>
+    <span>Palette: Studio Pop</span>
     <span>•</span>
-    <span>Mascot: pebble</span>
+    <span>Mascot: bot</span>
   </div>
   <div class="preview-grid">
     <div class="slide-frame">
     <section class="tldr-slide" data-slide-index="0" data-slide-type="cover">
-      <div class="cover-top" style="background:#0A5A3D;">
-        <h1 class="cover-title " style="color:#FFB3D1;">9 crisp AI habits that save hours every week</h1>
+      <div class="cover-top" style="background:#1B2A4A;">
+        <span class="cover-eyebrow" style="background:#B8F2C6;color:#141414;border-color:#141414;">SOLO BUILDER FIELD NOTES</span>
+        <h1 class="cover-title " style="color:#FFE066;">6 pre-ship checks
+that save launches</h1>
         <div class="cover-mascot">
         <svg viewBox="0 0 220 260" width="100%" height="100%" aria-hidden="true">
-          <g transform="translate(110, 44) scale(1.45)"><path d="M -42 76 Q -60 86 -46 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 76 Q 66 66 70 44" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><circle cx="70" cy="40" r="6" fill="#FFFFFF" stroke="#141414" stroke-width="5"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(110, 44) scale(1.42)"><path d="M -44 76 Q -62 86 -48 98" fill="none" stroke="#F4F4F5" stroke-width="6.5" stroke-linecap="round"/><path d="M 44 76 Q 68 66 72 44" fill="none" stroke="#F4F4F5" stroke-width="6.5" stroke-linecap="round"/><circle cx="72" cy="40" r="6" fill="#FFFFFF" stroke="#F4F4F5" stroke-width="5"/>
+    <path d="M -16 116 L -16 142 L -28 142" fill="none" stroke="#F4F4F5" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 16 116 L 16 142 L 28 142" fill="none" stroke="#F4F4F5" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
   
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#FFFFFF" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
+      <line x1="0" y1="14" x2="0" y2="-6" stroke="#F4F4F5" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="0" cy="-12" r="8" fill="#FFE066" stroke="#F4F4F5" stroke-width="5"/>
+      <rect x="-44" y="14" width="88" height="102" rx="22" fill="#FFFFFF" stroke="#141414" stroke-width="6.5"/>
+      <rect x="-32" y="28" width="64" height="58" rx="14" fill="rgba(20,20,20,0.06)" stroke="#141414" stroke-width="4.5"/>
     
     
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
+    <ellipse cx="-14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
+    <ellipse cx="14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
   
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <ellipse cx="-24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <ellipse cx="24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
     
-    <path d="M -11 72 Q 0 84 11 72 Z" fill="#141414"/>
+    <path d="M -11 71 Q 0 83 11 71 Z" fill="#141414"/>
   
   </g>
         </svg>
       </div>
       </div>
-      <div class="cover-bottom" style="background:#FFD24A;">
-        <div class="cover-subtitle " style="color:#141414;">9 best workflows, TL;DR</div>
-        <div class="cover-parade"><svg viewBox="0 0 968 112" width="100%" height="112" aria-hidden="true"><g transform="translate(40.3, 22) scale(0.5)"><path d="M -42 68 Q -60 54 -64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 68 Q 60 54 64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <div class="cover-bottom" style="background:#FFF4DC;border-top-color:#141414;">
+        <div class="cover-bottom-copy">
+          <div class="cover-subtitle " style="color:#141414;">Before you post the link</div>
+          <div class="cover-meta" style="color:#141414;">6 CARDS · 3 SLIDES · SWIPE →</div>
+        </div>
+        <div class="cover-squad"><svg viewBox="0 0 388 96" width="388" height="96" aria-hidden="true"><g transform="translate(42, 22) scale(0.44)"><path d="M -44 76 Q -62 86 -48 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 44 76 Q 62 86 48 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M -16 116 L -16 142 L -28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 16 116 L 16 142 L 28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
   
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#FFD24A" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
+      <line x1="0" y1="14" x2="0" y2="-6" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="0" cy="-12" r="8" fill="#B8F2C6" stroke="#141414" stroke-width="5"/>
+      <rect x="-44" y="14" width="88" height="102" rx="22" fill="#FFE066" stroke="#141414" stroke-width="6.5"/>
+      <rect x="-32" y="28" width="64" height="58" rx="14" fill="rgba(20,20,20,0.06)" stroke="#141414" stroke-width="4.5"/>
     
     
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
+    <ellipse cx="-14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
+    <ellipse cx="14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
   
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <ellipse cx="-24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <ellipse cx="24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
     
-    <path d="M -11 72 Q 0 84 11 72 Z" fill="#141414"/>
+    <path d="M -11 71 Q 0 83 11 71 Z" fill="#141414"/>
   
-  </g><g transform="translate(121, 22) scale(0.5)"><path d="M -42 68 Q -60 54 -64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 68 Q 60 54 64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g><g transform="translate(116, 22) scale(0.44)"><path d="M -44 76 Q -62 86 -48 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 44 76 Q 62 86 48 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M -16 116 L -16 142 L -28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 16 116 L 16 142 L 28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
   
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#2447E6" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
+      <line x1="0" y1="14" x2="0" y2="-6" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="0" cy="-12" r="8" fill="#8CE0FF" stroke="#141414" stroke-width="5"/>
+      <rect x="-44" y="14" width="88" height="102" rx="22" fill="#FF8C69" stroke="#141414" stroke-width="6.5"/>
+      <rect x="-32" y="28" width="64" height="58" rx="14" fill="rgba(20,20,20,0.06)" stroke="#141414" stroke-width="4.5"/>
     
     
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#FFFFFF"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#FFFFFF"/>
+    <ellipse cx="-14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
+    <ellipse cx="14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
   
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,255,255,0.22)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,255,255,0.22)"/>
-    <path d="M -11 73 Q 0 84 11 73" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
-  </g><g transform="translate(201.7, 22) scale(0.5)"><path d="M -42 68 Q -60 54 -64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 68 Q 60 54 64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <ellipse cx="24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <path d="M -11 72 Q 0 83 11 72" fill="none" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
+  </g><g transform="translate(190, 22) scale(0.44)"><path d="M -44 76 Q -62 86 -48 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 44 76 Q 62 86 48 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M -16 116 L -16 142 L -28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 16 116 L 16 142 L 28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
   
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#FFB3D1" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
+      <line x1="0" y1="14" x2="0" y2="-6" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="0" cy="-12" r="8" fill="#E2CCFF" stroke="#141414" stroke-width="5"/>
+      <rect x="-44" y="14" width="88" height="102" rx="22" fill="#B8F2C6" stroke="#141414" stroke-width="6.5"/>
+      <rect x="-32" y="28" width="64" height="58" rx="14" fill="rgba(20,20,20,0.06)" stroke="#141414" stroke-width="4.5"/>
     
     
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
+      <ellipse cx="-14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
+      <path d="M 8 53 Q 14 46 20 53" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+    
+    <ellipse cx="-24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <ellipse cx="24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <path d="M -11 71 Q 0 83 11 71 Z" fill="#141414"/>
+  </g><g transform="translate(264, 22) scale(0.44)"><path d="M -44 76 Q -62 86 -48 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 44 76 Q 62 86 48 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M -16 116 L -16 142 L -28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 16 116 L 16 142 L 28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
   
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+      <line x1="0" y1="14" x2="0" y2="-6" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="0" cy="-12" r="8" fill="#FFE066" stroke="#141414" stroke-width="5"/>
+      <rect x="-44" y="14" width="88" height="102" rx="22" fill="#8CE0FF" stroke="#141414" stroke-width="6.5"/>
+      <rect x="-32" y="28" width="64" height="58" rx="14" fill="rgba(20,20,20,0.06)" stroke="#141414" stroke-width="4.5"/>
     
-    <path d="M -11 72 Q 0 84 11 72 Z" fill="#141414"/>
+    
+    <ellipse cx="-14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
+    <ellipse cx="14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
   
-  </g><g transform="translate(282.3, 22) scale(0.5)"><path d="M -42 68 Q -60 54 -64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 68 Q 60 54 64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <ellipse cx="24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    
+    <path d="M -11 71 Q 0 83 11 71 Z" fill="#141414"/>
   
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#0A5A3D" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
-    
-    
-      <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#FFFFFF"/>
-      <path d="M 8 54 Q 14 47 20 54" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
-    
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,255,255,0.22)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,255,255,0.22)"/>
-    <path d="M -11 72 Q 0 84 11 72 Z" fill="#FFFFFF"/>
-  </g><g transform="translate(363, 22) scale(0.5)"><path d="M -42 68 Q -60 54 -64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 68 Q 60 54 64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g><g transform="translate(338, 22) scale(0.44)"><path d="M -44 76 Q -62 86 -48 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 44 76 Q 68 66 72 44" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><circle cx="72" cy="40" r="6" fill="#FFFFFF" stroke="#141414" stroke-width="5"/>
+    <path d="M -16 116 L -16 142 L -28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 16 116 L 16 142 L 28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
   
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#8FD3FF" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
+      <line x1="0" y1="14" x2="0" y2="-6" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="0" cy="-12" r="8" fill="#FF8C69" stroke="#141414" stroke-width="5"/>
+      <rect x="-44" y="14" width="88" height="102" rx="22" fill="#E2CCFF" stroke="#141414" stroke-width="6.5"/>
+      <rect x="-32" y="28" width="64" height="58" rx="14" fill="rgba(20,20,20,0.06)" stroke="#141414" stroke-width="4.5"/>
     
     
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-  
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+      <rect x="-20" y="49" width="12" height="9" rx="4.5" fill="#141414"/>
+      <rect x="8" y="49" width="12" height="9" rx="4.5" fill="#141414"/>
     
-    <path d="M -11 72 Q 0 84 11 72 Z" fill="#141414"/>
-  
-  </g><g transform="translate(443.7, 22) scale(0.5)"><path d="M -42 68 Q -60 54 -64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 68 Q 60 54 64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#FF6A4D" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
-    
-    
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-  
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <path d="M -11 73 Q 0 84 11 73" fill="none" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
-  </g><g transform="translate(524.3, 22) scale(0.5)"><path d="M -42 68 Q -60 54 -64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 68 Q 60 54 64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#A9E5B3" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
-    
-    
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-  
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    
-    <path d="M -11 72 Q 0 84 11 72 Z" fill="#141414"/>
-  
-  </g><g transform="translate(605, 22) scale(0.5)"><path d="M -42 68 Q -60 54 -64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 68 Q 60 54 64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#6A3BB0" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
-    
-    
-      <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#FFFFFF"/>
-      <path d="M 8 54 Q 14 47 20 54" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
-    
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,255,255,0.22)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,255,255,0.22)"/>
-    <path d="M -11 72 Q 0 84 11 72 Z" fill="#FFFFFF"/>
-  </g><g transform="translate(685.7, 22) scale(0.5)"><path d="M -42 68 Q -60 54 -64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 68 Q 60 54 64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#FF9A2E" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
-    
-    
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-  
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    
-    <path d="M -11 72 Q 0 84 11 72 Z" fill="#141414"/>
-  
-  </g><g transform="translate(766.3, 22) scale(0.5)"><path d="M -42 68 Q -60 54 -64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 68 Q 60 54 64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#FFF3D6" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
-    
-    
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-  
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <path d="M -11 73 Q 0 84 11 73" fill="none" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
-  </g><g transform="translate(847, 22) scale(0.5)"><path d="M -42 68 Q -60 54 -64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 68 Q 60 54 64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#C9B3FF" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
-    
-    
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-  
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    
-    <path d="M -11 72 Q 0 84 11 72 Z" fill="#141414"/>
-  
-  </g><g transform="translate(927.7, 22) scale(0.5)"><path d="M -42 68 Q -60 54 -64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 68 Q 60 54 64 32" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#A61C3C" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
-    
-    
-      <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#FFFFFF"/>
-      <path d="M 8 54 Q 14 47 20 54" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
-    
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,255,255,0.22)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,255,255,0.22)"/>
-    <path d="M -11 72 Q 0 84 11 72 Z" fill="#FFFFFF"/>
+    <ellipse cx="-24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <ellipse cx="24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <line x1="-9" y1="73" x2="9" y2="73" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
   </g></svg></div>
       </div>
-      <div class="teaser-strip" style="background:#141414;"></div>
+      <div class="teaser-strip" style="background:#FFE066;border-top-color:#141414;"></div>
     </section>
   </div>
 <div class="slide-frame">
       <section class="tldr-slide" data-slide-index="1" data-slide-type="content">
-        <div class="bands-stack" style="background:#FFB3D1;">
+        <div class="bands-stack" style="background:#FF8C69;">
           
-    <article class="band" style="background:#FFD24A;">
+    <article class="band" style="background:#FFE066;">
       <div class="band-copy">
-        <span class="band-pill" style="background:#FFFFFF;color:#141414;border-color:#141414;">WORKSPACES</span>
+        <span class="band-pill" style="background:#FFFFFF;color:#141414;border-color:#141414;">MOBILE FIRST</span>
         <h2 class="band-title " style="color:#141414;">
           <span class="band-num">1</span>
-          <span class="band-heading">Bundle context in one notebook</span>
+          <span class="band-heading">Open your demo on a 390px phone</span>
         </h2>
-        <p class="band-body " style="color:#141414;">Group specs, PDFs, past notes and custom rules into a single project folder so every prompt starts warm.</p>
+        <p class="band-body " style="color:#141414;">Most launch traffic clicks from a mobile feed. Make sure the core output appears above the fold with zero clipping.</p>
       </div>
-      <div class="band-visual"><svg viewBox="0 0 380 300" class="band-svg" role="img" aria-label="binder">
-        <g transform="translate(74, 86) scale(0.92)"><path d="M -42 76 Q -60 86 -46 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 74 Q 64 76 80 60" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <div class="band-visual"><svg viewBox="0 0 380 300" class="band-svg" role="img" aria-label="scanner">
+        <g transform="translate(74, 90) scale(0.88)"><path d="M -44 76 Q -62 86 -48 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 44 74 Q 66 76 82 60" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M -16 116 L -16 142 L -28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 16 116 L 16 142 L 28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
   
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#FFFFFF" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
+      <line x1="0" y1="14" x2="0" y2="-6" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="0" cy="-12" r="8" fill="#FFE066" stroke="#141414" stroke-width="5"/>
+      <rect x="-44" y="14" width="88" height="102" rx="22" fill="#FFFFFF" stroke="#141414" stroke-width="6.5"/>
+      <rect x="-32" y="28" width="64" height="58" rx="14" fill="rgba(20,20,20,0.06)" stroke="#141414" stroke-width="4.5"/>
     
     
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-  
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+      <rect x="-20" y="49" width="12" height="9" rx="4.5" fill="#141414"/>
+      <rect x="8" y="49" width="12" height="9" rx="4.5" fill="#141414"/>
     
-    <path d="M -11 72 Q 0 84 11 72 Z" fill="#141414"/>
-  
+    <ellipse cx="-24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <ellipse cx="24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <line x1="-9" y1="73" x2="9" y2="73" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
   </g>
-        <g transform="translate(146, 26)">
-          <rect x="0" y="0" width="198" height="246" rx="22" fill="#FFFFFF" stroke="#141414" stroke-width="6.5"/>
-          <path d="M 22 0 L 40 0 L 40 246 L 22 246 Q 0 246 0 224 L 0 22 Q 0 0 22 0 Z" fill="#2447E6" stroke="#141414" stroke-width="6.5"/>
-          <rect x="56" y="24" width="122" height="38" rx="10" fill="#FFB3D1" stroke="#141414" stroke-width="5"/>
-          <text x="117" y="43" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="15" font-weight="700" fill="#141414">PROJECT</text>
-          <rect x="56" y="78" width="56" height="68" rx="10" fill="#8FD3FF" stroke="#141414" stroke-width="5"/>
-          <text x="84" y="112" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="14" font-weight="700" fill="#141414">PDF</text>
-          <rect x="122" y="78" width="56" height="68" rx="10" fill="#A9E5B3" stroke="#141414" stroke-width="5"/>
-          <line x1="136" y1="104" x2="164" y2="104" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
-          <line x1="136" y1="120" x2="164" y2="120" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
-          <rect x="56" y="164" width="122" height="48" rx="12" fill="#FFF3D6" stroke="#141414" stroke-width="5"/>
-          <text x="117" y="188" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="14" font-weight="700" fill="#141414">+ chats</text>
+        <g transform="translate(148, 26)">
+          <rect x="20" y="0" width="154" height="246" rx="26" fill="#FFFFFF" stroke="#141414" stroke-width="6.5"/>
+          <rect x="68" y="14" width="58" height="10" rx="5" fill="#141414"/>
+          <rect x="36" y="38" width="122" height="142" rx="14" fill="#8CE0FF" stroke="#141414" stroke-width="5"/>
+          <rect x="50" y="54" width="94" height="44" rx="8" fill="#FFE066" stroke="#141414" stroke-width="4.5"/>
+          <line x1="52" y1="118" x2="142" y2="118" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+          <line x1="52" y1="140" x2="118" y2="140" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+          <rect x="36" y="196" width="122" height="34" rx="10" fill="#B8F2C6" stroke="#141414" stroke-width="4.5"/>
+          <text x="97" y="213" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="13" font-weight="700" fill="#141414">390px OK</text>
         </g>
       </svg></div>
     </article>
   
-    <article class="band" style="background:#2447E6;">
+    <article class="band" style="background:#1B2A4A;">
       <div class="band-copy">
-        <span class="band-pill" style="background:#FFD24A;color:#141414;border-color:#141414;">AGENTS</span>
-        <h2 class="band-title " style="color:#FFD24A;">
+        <span class="band-pill" style="background:#FFE066;color:#141414;border-color:#141414;">CLEAN RUN</span>
+        <h2 class="band-title " style="color:#B8F2C6;">
           <span class="band-num">2</span>
-          <span class="band-heading">Stage actions before approving</span>
+          <span class="band-heading">Install your own tool from scratch</span>
         </h2>
-        <p class="band-body " style="color:#FFFFFF;">Let an agent draft calendar invites, emails and PR descriptions first, then confirm the high-stakes click yourself.</p>
+        <p class="band-body " style="color:#F8FAFC;">Run your public README commands inside a brand-new empty directory. Author machines hide missing paths and cached globals.</p>
       </div>
-      <div class="band-visual"><svg viewBox="0 0 380 300" class="band-svg" role="img" aria-label="panel">
-        <g transform="translate(74, 92) scale(0.9)"><path d="M -42 76 Q -60 86 -46 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 74 Q 64 76 80 60" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#FFFFFF" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
-    
-    
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-  
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <path d="M -11 73 Q 0 84 11 73" fill="none" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
-  </g>
-        <g transform="translate(146, 22)">
-          <rect x="0" y="0" width="206" height="254" rx="22" fill="#FFFFFF" stroke="#141414" stroke-width="6.5"/>
-          <path d="M 22 0 L 184 0 Q 206 0 206 22 L 206 50 L 0 50 L 0 22 Q 0 0 22 0 Z" fill="#FFD24A" stroke="#141414" stroke-width="6.5"/>
-          <text x="103" y="25" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="16" font-weight="700" fill="#141414">AGENT TAB</text>
-          <rect x="20" y="70" width="166" height="44" rx="14" fill="#A9E5B3" stroke="#141414" stroke-width="5"/>
-          <text x="36" y="92" text-anchor="start" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="14" font-weight="700" fill="#141414">Calendar</text>
-          <circle cx="164" cy="92" r="11" fill="#0A5A3D" stroke="#141414" stroke-width="4.5"/>
-          <rect x="20" y="128" width="166" height="44" rx="14" fill="#FFB3D1" stroke="#141414" stroke-width="5"/>
-          <text x="36" y="150" text-anchor="start" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="14" font-weight="700" fill="#141414">Gmail draft</text>
-          <rect x="20" y="186" width="166" height="48" rx="24" fill="#FF6A4D" stroke="#141414" stroke-width="5"/>
-          <text x="103" y="210" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="15" font-weight="700" fill="#FFFFFF">1-TAP OK</text>
+      <div class="band-visual"><svg viewBox="0 0 380 300" class="band-svg" role="img" aria-label="terminal">
+        <g transform="translate(16, 66)">
+          <rect x="16" y="0" width="210" height="148" rx="18" fill="#141414" stroke="#141414" stroke-width="6"/>
+          <rect x="30" y="16" width="182" height="116" rx="10" fill="#FFF4DC"/>
+          <text x="42" y="46" text-anchor="start" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="13.5" font-weight="700" fill="#141414">$ mkdir /tmp/test</text>
+          <text x="42" y="74" text-anchor="start" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="13.5" font-weight="700" fill="#145345">fresh install ok</text>
+          <rect x="42" y="94" width="108" height="26" rx="8" fill="#B8F2C6" stroke="#141414" stroke-width="3.5"/>
+          <text x="96" y="107" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="11" font-weight="700" fill="#141414">CLEAN ENV</text>
+          <polygon points="0,148 242,148 228,176 14,176" fill="#FFFFFF" stroke="#141414" stroke-width="6" stroke-linejoin="round"/>
         </g>
+        <g transform="translate(298, 88) scale(0.88)"><path d="M -44 76 Q -62 86 -48 98" fill="none" stroke="#F4F4F5" stroke-width="6.5" stroke-linecap="round"/><path d="M 44 76 Q 68 66 72 44" fill="none" stroke="#F4F4F5" stroke-width="6.5" stroke-linecap="round"/><circle cx="72" cy="40" r="6" fill="#FFFFFF" stroke="#F4F4F5" stroke-width="5"/>
+    <path d="M -16 116 L -16 142 L -28 142" fill="none" stroke="#F4F4F5" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 16 116 L 16 142 L 28 142" fill="none" stroke="#F4F4F5" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  
+      <line x1="0" y1="14" x2="0" y2="-6" stroke="#F4F4F5" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="0" cy="-12" r="8" fill="#B8F2C6" stroke="#F4F4F5" stroke-width="5"/>
+      <rect x="-44" y="14" width="88" height="102" rx="22" fill="#FFFFFF" stroke="#141414" stroke-width="6.5"/>
+      <rect x="-32" y="28" width="64" height="58" rx="14" fill="rgba(20,20,20,0.06)" stroke="#141414" stroke-width="4.5"/>
+    
+    
+    <ellipse cx="-14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
+    <ellipse cx="14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
+  
+    <ellipse cx="-24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <ellipse cx="24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    
+    <path d="M -11 71 Q 0 83 11 71 Z" fill="#141414"/>
+  
+  </g>
       </svg></div>
     </article>
   
-    <article class="band" style="background:#FFB3D1;">
+    <article class="band" style="background:#FF8C69;">
       <div class="band-copy">
-        <span class="band-pill" style="background:#FFFFFF;color:#141414;border-color:#141414;">CONTEXT</span>
+        <span class="band-pill" style="background:#FFF4DC;color:#141414;border-color:#141414;">INPUT GUARD</span>
         <h2 class="band-title " style="color:#141414;">
           <span class="band-num">3</span>
-          <span class="band-heading">Connect your real files safely</span>
+          <span class="band-heading">Block exports on invalid state</span>
         </h2>
-        <p class="band-body " style="color:#141414;">Link only the folders you need—receipts, docs or notes—so answers cite your real numbers instead of guessing.</p>
+        <p class="band-body " style="color:#141414;">Validate every field before rendering and disable export on errors so users never download stale or half-broken artifacts.</p>
       </div>
-      <div class="band-visual"><svg viewBox="0 0 380 300" class="band-svg" role="img" aria-label="hub">
-        <line x1="158" y1="68" x2="226" y2="128" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-        <line x1="158" y1="150" x2="224" y2="150" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-        <line x1="158" y1="232" x2="226" y2="172" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-        
-            <rect x="24" y="40" width="136" height="56" rx="16" fill="#FFD24A" stroke="#141414" stroke-width="6"/>
-            <text x="92" y="68" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="16" font-weight="700" fill="#141414">Wallet</text>
-          
-            <rect x="24" y="122" width="136" height="56" rx="16" fill="#8FD3FF" stroke="#141414" stroke-width="6"/>
-            <text x="92" y="150" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="16" font-weight="700" fill="#141414">Drive</text>
-          
-            <rect x="24" y="204" width="136" height="56" rx="16" fill="#A9E5B3" stroke="#141414" stroke-width="6"/>
-            <text x="92" y="232" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="16" font-weight="700" fill="#141414">Notes</text>
-          
-        <g transform="translate(274, 88) scale(0.94)"><path d="M -42 74 Q -64 76 -80 60" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 76 Q 66 66 70 44" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><circle cx="70" cy="40" r="6" fill="#FFFFFF" stroke="#141414" stroke-width="5"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <div class="band-visual"><svg viewBox="0 0 380 300" class="band-svg" role="img" aria-label="panel">
+        <g transform="translate(74, 92) scale(0.88)"><path d="M -44 76 Q -62 86 -48 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 44 74 Q 66 76 82 60" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M -16 116 L -16 142 L -28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 16 116 L 16 142 L 28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
   
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#FFFFFF" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
+      <line x1="0" y1="14" x2="0" y2="-6" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="0" cy="-12" r="8" fill="#FFE066" stroke="#141414" stroke-width="5"/>
+      <rect x="-44" y="14" width="88" height="102" rx="22" fill="#FFFFFF" stroke="#141414" stroke-width="6.5"/>
+      <rect x="-32" y="28" width="64" height="58" rx="14" fill="rgba(20,20,20,0.06)" stroke="#141414" stroke-width="4.5"/>
     
     
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
+    <ellipse cx="-14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
+    <ellipse cx="14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
   
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    
-    <path d="M -11 72 Q 0 84 11 72 Z" fill="#141414"/>
-  
+    <ellipse cx="-24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <ellipse cx="24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <path d="M -11 72 Q 0 83 11 72" fill="none" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
   </g>
+        <g transform="translate(146, 24)">
+          <rect x="0" y="0" width="206" height="252" rx="22" fill="#FFFFFF" stroke="#141414" stroke-width="6.5"/>
+          <path d="M 22 0 L 184 0 Q 206 0 206 22 L 206 48 L 0 48 L 0 22 Q 0 0 22 0 Z" fill="#FFE066" stroke="#141414" stroke-width="6.5"/>
+          <text x="103" y="24" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="15" font-weight="700" fill="#141414">PRE-FLIGHT</text>
+          <rect x="20" y="68" width="166" height="44" rx="12" fill="#B8F2C6" stroke="#141414" stroke-width="5"/>
+          <text x="36" y="90" text-anchor="start" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="13" font-weight="700" fill="#141414">Schema valid</text>
+          <circle cx="164" cy="90" r="10" fill="#145345" stroke="#141414" stroke-width="4.5"/>
+          <rect x="20" y="126" width="166" height="44" rx="12" fill="#FFF4DC" stroke="#141414" stroke-width="5"/>
+          <text x="36" y="148" text-anchor="start" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="13" font-weight="700" fill="#141414">Snapshot locked</text>
+          <rect x="20" y="186" width="166" height="46" rx="14" fill="#FF8C69" stroke="#141414" stroke-width="5"/>
+          <text x="103" y="209" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="14" font-weight="700" fill="#FFFFFF">EXPORT OK</text>
+        </g>
       </svg></div>
     </article>
   
           
         </div>
-        <div class="teaser-strip" style="background:#0A5A3D;">
+        <div class="teaser-strip" style="background:#B8F2C6;border-top-color:#141414;">
           
         </div>
       </section>
     </div>
 <div class="slide-frame">
       <section class="tldr-slide" data-slide-index="2" data-slide-type="content">
-        <div class="bands-stack" style="background:#FF6A4D;">
+        <div class="bands-stack" style="background:#145345;">
           
-    <article class="band" style="background:#0A5A3D;">
+    <article class="band" style="background:#B8F2C6;">
       <div class="band-copy">
-        <span class="band-pill" style="background:#FFB3D1;color:#141414;border-color:#141414;">MULTIMODAL</span>
-        <h2 class="band-title " style="color:#FFB3D1;">
+        <span class="band-pill" style="background:#FFFFFF;color:#141414;border-color:#141414;">INCOGNITO QA</span>
+        <h2 class="band-title " style="color:#141414;">
           <span class="band-num">4</span>
-          <span class="band-heading">Point your camera to debug</span>
+          <span class="band-heading">Click every public link signed out</span>
         </h2>
-        <p class="band-body " style="color:#FFFFFF;">Snap error lights, wiring panels or dense manuals to extract structured checklists straight into a table.</p>
+        <p class="band-body " style="color:#141414;">Test your homepage, docs and live URLs in a private browser tab to catch expired domains, broken paths and 404 assets.</p>
       </div>
-      <div class="band-visual"><svg viewBox="0 0 380 300" class="band-svg" role="img" aria-label="scanner">
-        <g transform="translate(70, 88) scale(0.9)"><path d="M -42 76 Q -60 86 -46 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 76 Q 60 86 46 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <div class="band-visual"><svg viewBox="0 0 380 300" class="band-svg" role="img" aria-label="checklist">
+        <g transform="translate(74, 92) scale(0.9)"><path d="M -44 76 Q -62 86 -48 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 44 74 Q 66 76 82 60" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M -16 116 L -16 142 L -28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 16 116 L 16 142 L 28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
   
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#FFFFFF" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
+      <line x1="0" y1="14" x2="0" y2="-6" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="0" cy="-12" r="8" fill="#B8F2C6" stroke="#141414" stroke-width="5"/>
+      <rect x="-44" y="14" width="88" height="102" rx="22" fill="#FFFFFF" stroke="#141414" stroke-width="6.5"/>
+      <rect x="-32" y="28" width="64" height="58" rx="14" fill="rgba(20,20,20,0.06)" stroke="#141414" stroke-width="4.5"/>
     
     
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
+    <ellipse cx="-14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
+    <ellipse cx="14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
   
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="0" cy="76" rx="7.5" ry="9.5" fill="#141414"/>
+    <ellipse cx="-24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <ellipse cx="24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    
+    <path d="M -11 71 Q 0 83 11 71 Z" fill="#141414"/>
+  
   </g>
-        <g transform="translate(136, 34)">
-          <polygon points="62,116 214,22 214,210" fill="#FFD24A" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
-          <rect x="0" y="54" width="76" height="124" rx="18" fill="#FFFFFF" stroke="#141414" stroke-width="6.5"/>
-          <circle cx="38" cy="110" r="22" fill="#8FD3FF" stroke="#141414" stroke-width="5.5"/>
-          <circle cx="38" cy="110" r="8" fill="#141414"/>
-          <rect x="122" y="66" width="74" height="100" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="6"/>
-          <circle cx="159" cy="96" r="11" fill="#FF6A4D" stroke="#141414" stroke-width="4.5"/>
-          <line x1="140" y1="126" x2="178" y2="126" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
-          <line x1="146" y1="144" x2="172" y2="144" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
+        <g transform="translate(146, 24)">
+          <rect x="0" y="0" width="204" height="250" rx="22" fill="#FFFFFF" stroke="#141414" stroke-width="6.5"/>
+          <rect x="28" y="22" width="148" height="36" rx="10" fill="#FFE066" stroke="#141414" stroke-width="5"/>
+          <text x="102" y="40" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="14" font-weight="700" fill="#141414">LINK AUDIT</text>
+          
+              <circle cx="38" cy="98" r="14" fill="#B8F2C6" stroke="#141414" stroke-width="4.5"/>
+              <path d="M 32 98 L 37 103 L 45 93" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="64" y="98" text-anchor="start" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="13.5" font-weight="700" fill="#141414">HTTP 200 OK</text>
+            
+              <circle cx="38" cy="152" r="14" fill="#B8F2C6" stroke="#141414" stroke-width="4.5"/>
+              <path d="M 32 152 L 37 157 L 45 147" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="64" y="152" text-anchor="start" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="13.5" font-weight="700" fill="#141414">Zero 404s</text>
+            
+              <circle cx="38" cy="206" r="14" fill="#B8F2C6" stroke="#141414" stroke-width="4.5"/>
+              <path d="M 32 206 L 37 211 L 45 201" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="64" y="206" text-anchor="start" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="13.5" font-weight="700" fill="#141414">Export works</text>
+            
         </g>
       </svg></div>
     </article>
   
-    <article class="band" style="background:#8FD3FF;">
+    <article class="band" style="background:#E2CCFF;">
       <div class="band-copy">
-        <span class="band-pill" style="background:#FFFFFF;color:#141414;border-color:#141414;">PROTOTYPING</span>
+        <span class="band-pill" style="background:#FFFFFF;color:#141414;border-color:#141414;">SINGLE SOURCE</span>
         <h2 class="band-title " style="color:#141414;">
           <span class="band-num">5</span>
-          <span class="band-heading">Turn napkin sketches into UI</span>
+          <span class="band-heading">Share one core across CLI and web</span>
         </h2>
-        <p class="band-body " style="color:#141414;">Photograph a hand-drawn wireframe and ask for a working single-file prototype you can refine live in minutes.</p>
+        <p class="band-body " style="color:#141414;">Keep rendering and validation in one plain ESM module so browser previews and headless exports never drift apart.</p>
       </div>
-      <div class="band-visual"><svg viewBox="0 0 380 300" class="band-svg" role="img" aria-label="transform">
-        <g transform="translate(16, 36)">
-          <rect x="0" y="18" width="134" height="196" rx="20" fill="#FFF3D6" stroke="#141414" stroke-width="6.5"/>
-          <rect x="20" y="42" width="94" height="28" rx="6" fill="none" stroke="#141414" stroke-width="4.5" stroke-dasharray="9 7"/>
-          <rect x="20" y="82" width="42" height="48" rx="6" fill="none" stroke="#141414" stroke-width="4.5" stroke-dasharray="8 6"/>
-          <rect x="72" y="82" width="42" height="48" rx="6" fill="none" stroke="#141414" stroke-width="4.5" stroke-dasharray="8 6"/>
-          <line x1="26" y1="156" x2="108" y2="156" stroke="#141414" stroke-width="4.5" stroke-dasharray="7 7" stroke-linecap="round"/>
-          <text x="67" y="190" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="13" font-weight="700" fill="#141414">sketch</text>
-
-          <path d="M 148 116 L 194 116 M 180 102 L 196 116 L 180 130" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <rect x="210" y="2" width="142" height="228" rx="22" fill="#FFFFFF" stroke="#141414" stroke-width="6.5"/>
-          <path d="M 232 2 L 330 2 Q 352 2 352 24 L 352 44 L 210 44 L 210 24 Q 210 2 232 2 Z" fill="#2447E6" stroke="#141414" stroke-width="6.5"/>
-          <circle cx="232" cy="23" r="6" fill="#FF6A4D"/>
-          <circle cx="250" cy="23" r="6" fill="#FFD24A"/>
-          <circle cx="268" cy="23" r="6" fill="#A9E5B3"/>
-          <rect x="228" y="62" width="106" height="36" rx="10" fill="#FFD24A" stroke="#141414" stroke-width="5"/>
-          <rect x="228" y="110" width="48" height="48" rx="10" fill="#FFB3D1" stroke="#141414" stroke-width="5"/>
-          <rect x="286" y="110" width="48" height="48" rx="10" fill="#A9E5B3" stroke="#141414" stroke-width="5"/>
-          <rect x="228" y="172" width="106" height="38" rx="19" fill="#0A5A3D" stroke="#141414" stroke-width="5"/>
-          <text x="281" y="191" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="13" font-weight="700" fill="#FFFFFF">LIVE APP</text>
-        </g>
-      </svg></div>
-    </article>
+      <div class="band-visual"><svg viewBox="0 0 380 300" class="band-svg" role="img" aria-label="hub">
+        <line x1="158" y1="68" x2="226" y2="128" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
+        <line x1="158" y1="150" x2="224" y2="150" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
+        <line x1="158" y1="232" x2="226" y2="172" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
+        
+            <rect x="24" y="40" width="136" height="56" rx="16" fill="#FFE066" stroke="#141414" stroke-width="6"/>
+            <text x="92" y="68" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="15" font-weight="700" fill="#141414">Web Studio</text>
+          
+            <rect x="24" y="122" width="136" height="56" rx="16" fill="#8CE0FF" stroke="#141414" stroke-width="6"/>
+            <text x="92" y="150" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="15" font-weight="700" fill="#141414">Node CLI</text>
+          
+            <rect x="24" y="204" width="136" height="56" rx="16" fill="#B8F2C6" stroke="#141414" stroke-width="6"/>
+            <text x="92" y="232" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="15" font-weight="700" fill="#141414">Agent Skill</text>
+          
+        <g transform="translate(274, 88) scale(0.92)"><path d="M -44 74 Q -66 76 -82 60" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 44 76 Q 68 66 72 44" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><circle cx="72" cy="40" r="6" fill="#FFFFFF" stroke="#141414" stroke-width="5"/>
+    <path d="M -16 116 L -16 142 L -28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 16 116 L 16 142 L 28 142" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
   
-    <article class="band" style="background:#FF6A4D;">
-      <div class="band-copy">
-        <span class="band-pill" style="background:#FFFFFF;color:#141414;border-color:#141414;">LOCAL MODELS</span>
-        <h2 class="band-title " style="color:#141414;">
-          <span class="band-num">6</span>
-          <span class="band-heading">Run open models offline</span>
-        </h2>
-        <p class="band-body " style="color:#141414;">Keep private notes and quick drafts local on a 16 GB laptop—zero cloud latency, zero token bills on flights.</p>
-      </div>
-      <div class="band-visual"><svg viewBox="0 0 380 300" class="band-svg" role="img" aria-label="terminal">
-        <g transform="translate(16, 66)">
-          <rect x="16" y="0" width="210" height="148" rx="18" fill="#141414" stroke="#141414" stroke-width="6"/>
-          <rect x="30" y="16" width="182" height="116" rx="10" fill="#FFF3D6"/>
-          <text x="42" y="46" text-anchor="start" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="14" font-weight="700" fill="#141414">$ ollama run</text>
-          <text x="42" y="74" text-anchor="start" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="14" font-weight="700" fill="#0A5A3D">gemma4:12b</text>
-          <rect x="42" y="94" width="106" height="26" rx="8" fill="#A9E5B3" stroke="#141414" stroke-width="3.5"/>
-          <text x="95" y="107" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="11" font-weight="700" fill="#141414">OFFLINE OK</text>
-          <polygon points="0,148 242,148 228,176 14,176" fill="#FFFFFF" stroke="#141414" stroke-width="6" stroke-linejoin="round"/>
-        </g>
-        <g transform="translate(298, 88) scale(0.88)"><path d="M -42 76 Q -60 86 -46 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 76 Q 66 66 70 44" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><circle cx="70" cy="40" r="6" fill="#FFFFFF" stroke="#141414" stroke-width="5"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#FFFFFF" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
+      <line x1="0" y1="14" x2="0" y2="-6" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="0" cy="-12" r="8" fill="#8CE0FF" stroke="#141414" stroke-width="5"/>
+      <rect x="-44" y="14" width="88" height="102" rx="22" fill="#FFFFFF" stroke="#141414" stroke-width="6.5"/>
+      <rect x="-32" y="28" width="64" height="58" rx="14" fill="rgba(20,20,20,0.06)" stroke="#141414" stroke-width="4.5"/>
     
     
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
+    <ellipse cx="-14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
+    <ellipse cx="14" cy="53" rx="5.5" ry="9.5" fill="#141414"/>
   
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <ellipse cx="-24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
+    <ellipse cx="24" cy="66" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
     
-    <path d="M -11 72 Q 0 84 11 72 Z" fill="#141414"/>
+    <path d="M -11 71 Q 0 83 11 71 Z" fill="#141414"/>
   
   </g>
       </svg></div>
     </article>
   
-          
-        </div>
-        <div class="teaser-strip" style="background:#A9E5B3;">
-          
-        </div>
-      </section>
-    </div>
-<div class="slide-frame">
-      <section class="tldr-slide" data-slide-index="3" data-slide-type="content">
-        <div class="bands-stack" style="background:#FF9A2E;">
-          
-    <article class="band" style="background:#A9E5B3;">
+    <article class="band" style="background:#145345;">
       <div class="band-copy">
-        <span class="band-pill" style="background:#FFFFFF;color:#141414;border-color:#141414;">WRITING</span>
-        <h2 class="band-title " style="color:#141414;">
-          <span class="band-num">7</span>
-          <span class="band-heading">Turn rough bullets into crisp copy</span>
+        <span class="band-pill" style="background:#8CE0FF;color:#141414;border-color:#141414;">COPY EDIT</span>
+        <h2 class="band-title " style="color:#FFE066;">
+          <span class="band-num">6</span>
+          <span class="band-heading">Cut half the text before posting</span>
         </h2>
-        <p class="band-body " style="color:#141414;">Paste messy voice memos plus your target audience to get four punchy, concrete points with strong verbs.</p>
+        <p class="band-body " style="color:#F8FAFC;">Delete empty adjectives and unverified claims. Concrete nouns, real commands and one visual proof beat a wall of hype.</p>
       </div>
       <div class="band-visual"><svg viewBox="0 0 380 300" class="band-svg" role="img" aria-label="split">
         <g transform="translate(18, 42)">
-          <rect x="0" y="12" width="142" height="196" rx="20" fill="#FFF3D6" stroke="#141414" stroke-width="6.5"/>
+          <rect x="0" y="12" width="142" height="196" rx="20" fill="#FFF4DC" stroke="#141414" stroke-width="6.5"/>
           <path d="M 26 56 Q 71 42 116 56" fill="none" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
           <path d="M 26 92 Q 71 78 116 92" fill="none" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
           <path d="M 26 128 Q 71 114 116 128" fill="none" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
-          <text x="71" y="176" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="15" font-weight="700" fill="#141414">raw notes</text>
+          <text x="71" y="176" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="13.5" font-weight="700" fill="#141414">long pitch</text>
 
           <path d="M 154 110 L 194 110 M 181 97 L 196 110 L 181 123" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 
           <rect x="206" y="4" width="142" height="212" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="6.5"/>
-          <rect x="226" y="24" width="102" height="32" rx="10" fill="#FFD24A" stroke="#141414" stroke-width="4.5"/>
-          <text x="277" y="40" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="14" font-weight="700" fill="#141414">SHARP</text>
-          <circle cx="236" cy="84" r="6" fill="#0A5A3D"/>
+          <rect x="226" y="24" width="102" height="32" rx="10" fill="#FFE066" stroke="#141414" stroke-width="4.5"/>
+          <text x="277" y="40" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="13.5" font-weight="700" fill="#141414">CRISP</text>
+          <circle cx="236" cy="84" r="6" fill="#145345"/>
           <line x1="252" y1="84" x2="324" y2="84" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
-          <circle cx="236" cy="116" r="6" fill="#0A5A3D"/>
+          <circle cx="236" cy="116" r="6" fill="#145345"/>
           <line x1="252" y1="116" x2="324" y2="116" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
-          <circle cx="236" cy="148" r="6" fill="#0A5A3D"/>
+          <circle cx="236" cy="148" r="6" fill="#145345"/>
           <line x1="252" y1="148" x2="312" y2="148" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
-          <circle cx="236" cy="180" r="6" fill="#0A5A3D"/>
+          <circle cx="236" cy="180" r="6" fill="#145345"/>
           <line x1="252" y1="180" x2="300" y2="180" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
         </g>
       </svg></div>
     </article>
   
-    <article class="band" style="background:#6A3BB0;">
-      <div class="band-copy">
-        <span class="band-pill" style="background:#A9E5B3;color:#141414;border-color:#141414;">PRESENTATIONS</span>
-        <h2 class="band-title " style="color:#A9E5B3;">
-          <span class="band-num">8</span>
-          <span class="band-heading">Ship slides &amp; decks from docs</span>
-        </h2>
-        <p class="band-body " style="color:#FFFFFF;">Feed a finished memo to generate a clean visual outline and narrated overview before polishing the final story.</p>
-      </div>
-      <div class="band-visual"><svg viewBox="0 0 380 300" class="band-svg" role="img" aria-label="media">
-        <g transform="translate(74, 94) scale(0.88)"><path d="M -42 76 Q -60 86 -46 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 74 Q 64 76 80 60" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#FFFFFF" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
-    
-    
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-  
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <path d="M -11 73 Q 0 84 11 73" fill="none" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
-  </g>
-        <g transform="translate(146, 34)">
-          <rect x="0" y="0" width="212" height="162" rx="22" fill="#FFFFFF" stroke="#141414" stroke-width="6.5"/>
-          <rect x="18" y="20" width="108" height="84" rx="12" fill="#FFD24A" stroke="#141414" stroke-width="5"/>
-          <polygon points="62,46 62,78 90,62" fill="#141414"/>
-          <rect x="138" y="20" width="56" height="36" rx="10" fill="#FFB3D1" stroke="#141414" stroke-width="5"/>
-          <rect x="138" y="68" width="56" height="36" rx="10" fill="#8FD3FF" stroke="#141414" stroke-width="5"/>
-          <line x1="22" y1="130" x2="190" y2="130" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="96" cy="130" r="12" fill="#FF6A4D" stroke="#141414" stroke-width="5"/>
-          <rect x="26" y="182" width="160" height="46" rx="14" fill="#A9E5B3" stroke="#141414" stroke-width="5.5"/>
-          <text x="106" y="205" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="14" font-weight="700" fill="#141414">SLIDES + DECK</text>
-        </g>
-      </svg></div>
-    </article>
-  
-    <article class="band" style="background:#FF9A2E;">
-      <div class="band-copy">
-        <span class="band-pill" style="background:#FFFFFF;color:#141414;border-color:#141414;">DESIGN</span>
-        <h2 class="band-title " style="color:#141414;">
-          <span class="band-num">9</span>
-          <span class="band-heading">Edit one region, lock the rest</span>
-        </h2>
-        <p class="band-body " style="color:#141414;">Isolate a single object or exact hex swatch so brand colors and layout stay untouched across every iteration.</p>
-      </div>
-      <div class="band-visual"><svg viewBox="0 0 380 300" class="band-svg" role="img" aria-label="highlight">
-        <g transform="translate(16, 42)">
-          <rect x="0" y="0" width="216" height="210" rx="24" fill="#FFFFFF" stroke="#141414" stroke-width="6.5"/>
-          <rect x="20" y="20" width="176" height="126" rx="14" fill="#8FD3FF" stroke="#141414" stroke-width="5"/>
-          <circle cx="164" cy="52" r="18" fill="#FFD24A" stroke="#141414" stroke-width="5"/>
-          <rect x="44" y="54" width="84" height="72" rx="10" fill="#FF6A4D" stroke="#141414" stroke-width="5.5" stroke-dasharray="10 7"/>
-          <text x="108" y="178" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','SFMono-Regular',Menlo,monospace" font-size="17" font-weight="700" fill="#141414">#FF6A4D</text>
-        </g>
-        <g transform="translate(292, 88) scale(0.9)"><path d="M -42 76 Q -60 86 -46 98" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><path d="M 42 76 Q 66 66 70 44" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round"/><circle cx="70" cy="40" r="6" fill="#FFFFFF" stroke="#141414" stroke-width="5"/>
-    <path d="M -16 118 L -16 144 L -28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 16 118 L 16 144 L 28 144" fill="none" stroke="#141414" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  
-      <path d="M -42 54 C -42 12, -26 2, 0 2 C 26 2, 42 12, 42 54 L 44 86 C 44 108, 30 118, 0 118 C -30 118, -44 108, -44 86 Z"
-            fill="#FFFFFF" stroke="#141414" stroke-width="6.5" stroke-linejoin="round"/>
-    
-    
-    <ellipse cx="-14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-    <ellipse cx="14" cy="54" rx="5.5" ry="9.5" fill="#141414"/>
-  
-    <ellipse cx="-24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    <ellipse cx="24" cy="67" rx="5.5" ry="3.2" fill="rgba(255,106,77,0.26)"/>
-    
-    <path d="M -11 72 Q 0 84 11 72 Z" fill="#141414"/>
-  
-  </g>
-      </svg></div>
-    </article>
-  
           
         </div>
-        <div class="teaser-strip" style="background:#141414;">
+        <div class="teaser-strip" style="background:#141414;border-top-color:#141414;">
           <span class="teaser-footer-text" style="color:#FFFFFF;">MADE WITH TLDR-STRIP</span>
         </div>
       </section>

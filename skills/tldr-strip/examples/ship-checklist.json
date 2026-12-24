@@ -1,0 +1,84 @@
+{
+  "palette": "studio-pop",
+  "mascot": "bot",
+  "footer": "MADE WITH TLDR-STRIP",
+  "cover": {
+    "eyebrow": "SOLO BUILDER FIELD NOTES",
+    "title": "6 pre-ship checks\nthat save launches",
+    "subtitle": "Before you post the link"
+  },
+  "items": [
+    {
+      "tag": "MOBILE FIRST",
+      "title": "Open your demo on a 390px phone",
+      "body": "Most launch traffic clicks from a mobile feed. Make sure the core output appears above the fold with zero clipping.",
+      "visual": {
+        "preset": "scanner",
+        "props": {
+          "label": "390px OK"
+        }
+      }
+    },
+    {
+      "tag": "CLEAN RUN",
+      "title": "Install your own tool from scratch",
+      "body": "Run your public README commands inside a brand-new empty directory. Author machines hide missing paths and cached globals.",
+      "visual": {
+        "preset": "terminal",
+        "props": {
+          "cmd": "$ mkdir /tmp/test",
+          "sub": "fresh install ok",
+          "badge": "CLEAN ENV"
+        }
+      }
+    },
+    {
+      "tag": "INPUT GUARD",
+      "title": "Block exports on invalid state",
+      "body": "Validate every field before rendering and disable export on errors so users never download stale or half-broken artifacts.",
+      "visual": {
+        "preset": "panel",
+        "props": {
+          "header": "PRE-FLIGHT",
+          "rows": ["Schema valid", "Snapshot locked"],
+          "cta": "EXPORT OK"
+        }
+      }
+    },
+    {
+      "tag": "INCOGNITO QA",
+      "title": "Click every public link signed out",
+      "body": "Test your homepage, docs and live URLs in a private browser tab to catch expired domains, broken paths and 404 assets.",
+      "visual": {
+        "preset": "checklist",
+        "props": {
+          "title": "LINK AUDIT",
+          "items": ["HTTP 200 OK", "Zero 404s", "Export works"]
+        }
+      }
+    },
+    {
+      "tag": "SINGLE SOURCE",
+      "title": "Share one core across CLI and web",
+      "body": "Keep rendering and validation in one plain ESM module so browser previews and headless exports never drift apart.",
+      "visual": {
+        "preset": "hub",
+        "props": {
+          "nodes": ["Web Studio", "Node CLI", "Agent Skill"]
+        }
+      }
+    },
+    {
+      "tag": "COPY EDIT",
+      "title": "Cut half the text before posting",
+      "body": "Delete empty adjectives and unverified claims. Concrete nouns, real commands and one visual proof beat a wall of hype.",
+      "visual": {
+        "preset": "split",
+        "props": {
+          "left": "long pitch",
+          "right": "CRISP"
+        }
+      }
+    }
+  ]
+}

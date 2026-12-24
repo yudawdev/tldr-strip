@@ -1,0 +1,85 @@
+{
+  "palette": "matcha-print",
+  "mascot": "pip",
+  "footer": "TLDR-STRIP · FIELD NOTES",
+  "cover": {
+    "eyebrow": "ENGINEERING NOTES",
+    "title": "让 AI 稳定交付的\n6 条工程习惯",
+    "subtitle": "少返工的实操清单"
+  },
+  "items": [
+    {
+      "tag": "上下文边界",
+      "title": "把约束和目标写进同一份文档",
+      "body": "动手前先在一页里写清输入格式、边界条件和不做什么，减少对话中途反复纠偏。",
+      "visual": {
+        "preset": "binder",
+        "props": {
+          "title": "SPEC",
+          "blocks": ["SCOPE", "RULES", "NON-GOALS"]
+        }
+      }
+    },
+    {
+      "tag": "状态流转",
+      "title": "先把验证和发布拆成独立阶段",
+      "body": "让 Agent 先产出计划、测试结果与变更摘要，确认无误后再执行对外发布动作。",
+      "visual": {
+        "preset": "flow",
+        "props": {
+          "steps": ["PLAN", "VERIFY", "PUBLISH"]
+        }
+      }
+    },
+    {
+      "tag": "隔离验收",
+      "title": "在干净目录重跑一次安装命令",
+      "body": "本机缓存常常掩盖路径硬编码和隐式依赖，换一个空白临时目录跑通才算真正可交付。",
+      "visual": {
+        "preset": "terminal",
+        "props": {
+          "cmd": "$ cd /tmp/fresh",
+          "sub": "verify from zero",
+          "badge": "PASS"
+        }
+      }
+    },
+    {
+      "tag": "交叉评审",
+      "title": "发版前换一个模型挑刺",
+      "body": "同一个模型容易顺着自己的思路自圆其说，引入独立视角的审查能快速暴露盲区和边界漏洞。",
+      "visual": {
+        "preset": "panel",
+        "props": {
+          "header": "REVIEW",
+          "rows": ["安全边界", "移动端实测"],
+          "cta": "FIX P0"
+        }
+      }
+    },
+    {
+      "tag": "故障沉淀",
+      "title": "把每次踩坑压缩成 3 条检查项",
+      "body": "修完问题后别只留长日志，把复现条件、根因和回归测试收进短清单，下次直接复用。",
+      "visual": {
+        "preset": "checklist",
+        "props": {
+          "title": "POSTMORTEM",
+          "items": ["最小复现", "根因记录", "防回归检查"]
+        }
+      }
+    },
+    {
+      "tag": "清晰表达",
+      "title": "删掉未经验证的夸张数字",
+      "body": "用真实截图、可运行命令和明确边界代替空泛形容词，技术内容的可信度首先来自克制。",
+      "visual": {
+        "preset": "split",
+        "props": {
+          "left": "口号堆砌",
+          "right": "可验证"
+        }
+      }
+    }
+  ]
+}

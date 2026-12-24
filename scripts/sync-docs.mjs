@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Syncs canonical src/core/* into docs/core/* (for zero-build GitHub Pages)
- * and builds the self-contained skills/tldr-strip/ bundle (for `npx skills add`).
+ * and syncs CLI/core/examples into skills/tldr-strip/ (canonical Agent Skill bundle).
  */
 
 import { cpSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -16,14 +16,13 @@ const docsCore = resolve(root, 'docs', 'core');
 mkdirSync(docsCore, { recursive: true });
 cpSync(srcCore, docsCore, { recursive: true });
 
-// 2. Sync self-contained Agent Skill bundle (~35KB, excludes heavy docs/assets PNGs)
+// 2. Sync runtime code into canonical skills/tldr-strip/ (preserving skills/tldr-strip/SKILL.md)
 const skillDir = resolve(root, 'skills', 'tldr-strip');
-rmSync(skillDir, { recursive: true, force: true });
 mkdirSync(skillDir, { recursive: true });
-cpSync(resolve(root, 'SKILL.md'), resolve(skillDir, 'SKILL.md'));
-cpSync(resolve(root, 'bin'), resolve(skillDir, 'bin'), { recursive: true });
-cpSync(resolve(root, 'src'), resolve(skillDir, 'src'), { recursive: true });
-cpSync(resolve(root, 'examples'), resolve(skillDir, 'examples'), { recursive: true });
+for (const sub of ['bin', 'src', 'examples']) {
+  rmSync(resolve(skillDir, sub), { recursive: true, force: true });
+  cpSync(resolve(root, sub), resolve(skillDir, sub), { recursive: true });
+}
 writeFileSync(
   resolve(skillDir, 'package.json'),
   JSON.stringify({ name: 'tldr-strip-skill', private: true, type: 'module' }, null, 2) + '\n',
@@ -31,4 +30,4 @@ writeFileSync(
 );
 
 console.log('✓ Synced src/core -> docs/core');
-console.log('✓ Synced self-contained bundle -> skills/tldr-strip/');
+console.log('✓ Synced bin/, src/, examples/ -> skills/tldr-strip/');

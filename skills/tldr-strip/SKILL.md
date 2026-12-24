@@ -16,8 +16,8 @@ Transform dense source material into 4:5 visual summary carousels rendered via d
 ## Runtime Contract (Read First)
 
 - **Resolve CLI from the installed skill directory (`SKILL_DIR`)**, NOT the user's current working directory:
-  - The CLI script lives alongside this `SKILL.md` at `<SKILL_DIR>/bin/tldr-strip.mjs` (or `<SKILL_DIR>/../../bin/tldr-strip.mjs` if loaded from `skills/tldr-strip/SKILL.md`).
-  - Always locate `CLI_PATH` relative to this `SKILL.md`, while keeping `deck.json` and `./out` inside the **user's current working directory**.
+  - The CLI script lives right alongside this `SKILL.md` at `<SKILL_DIR>/bin/tldr-strip.mjs`.
+  - Always locate `<CLI_PATH>` relative to this `SKILL.md` (e.g. `.claude/skills/tldr-strip/bin/tldr-strip.mjs`), while keeping `deck.json` and `./out` inside the **user's current working directory**.
 - **Node.js requirements**:
   - **Node.js >= 22 + local Chrome/Chromium/Edge/Brave**: full `2160×2700` PNG slide rendering.
   - **Node.js 18–21 or no Chrome installed**: pass `--html-only` to generate standalone `preview.html` cleanly without failing.

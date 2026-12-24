@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>tldr-strip — Visual TL;DR Carousel Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0E1014;
+      --panel: #161920;
+      --panel-2: #1E222C;
+      --border: #2B303D;
+      --text: #F4F5F7;
+      --muted: #9AA1B2;
+      --accent: #FFD24A;
+      --accent-ink: #141414;
+      --green: #34D399;
+      --red: #FB7185;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', 'Noto Sans SC', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top bar */
+    .topbar {
+      height: 58px;
+      padding: 0 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 2px solid #141414;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s, border-color 0.14s, transform 0.08s;
+    }
+
+    .btn:hover { background: #262B38; border-color: #3D4557; }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #FFE07A; border-color: #FFE07A; }
+
+    /* Main Split Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 440px minmax(0, 1fr);
+      height: calc(100vh - 58px);
+    }
+
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+    }
+
+    /* Left Panel */
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .controls-bar {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .field select,
+    .field input,
+    .field textarea {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .field select:focus,
+    .field input:focus,
+    .field textarea:focus { border-color: var(--accent); }
+
+    .tabs {
+      display: flex;
+      padding: 8px 16px 0;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px 12px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .editor-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 28px;
+    }
+
+    .json-area {
+      width: 100%;
+      min-height: calc(100vh - 280px);
+      background: var(--bg);
+      color: #E2E8F0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .card-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .card-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+    }
+
+    .card-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .status-strip {
+      padding: 8px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-ok { color: var(--green); }
+    .status-err { color: var(--red); }
+
+    /* Right Stage */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 210, 74, 0.05), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(143, 211, 255, 0.05), transparent 45%),
+        var(--bg);
+    }
+
+    .stage-toolbar {
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stage-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slide-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .stage-canvas {
+      flex: 1;
+      overflow: auto;
+      padding: 28px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .single-viewport {
+      width: 486px;
+      height: 607.5px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .single-viewport > .tldr-slide {
+      transform: scale(0.45);
+      transform-origin: top left;
+    }
+
+    .grid-viewport {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      max-width: 1400px;
+    }
+
+    .grid-card {
+      width: 345.6px;
+      height: 432px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .grid-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .grid-card > .tldr-slide {
+      transform: scale(0.32);
+      transform-origin: top left;
+    }
+
+    /* Hidden full-resolution mount for crisp 2x PNG export */
+    #export-sandbox {
+      position: fixed;
+      left: -99999px;
+      top: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #141414;
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.18s, transform 0.18s;
+      pointer-events: none;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+  <style id="tldr-core-styles"></style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>tldr-strip</span>
+      <span class="brand-badge">4:5 VISUAL TL;DR</span>
+    </div>
+    <div class="topbar-actions">
+      <select id="example-select" class="btn" aria-label="Load example">
+        <option value="en">Example: AI Workflow Tips (EN)</option>
+        <option value="zh">Example: AI 效率技巧 (中文)</option>
+      </select>
+      <button id="btn-copy-prompt" class="btn" title="Copy prompt for ChatGPT / Claude / Gemini">Copy AI Prompt</button>
+      <button id="btn-export-one" class="btn">Export Slide PNG</button>
+      <button id="btn-export-all" class="btn btn-primary">Export All PNGs</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="controls-bar">
+        <div class="field">
+          <label for="palette-select">Palette</label>
+          <select id="palette-select"></select>
+        </div>
+        <div class="field">
+          <label for="mascot-select">Mascot</label>
+          <select id="mascot-select">
+            <option value="pebble">Pebble (Bean Buddy)</option>
+            <option value="pip">Pip (Sticky Note)</option>
+            <option value="bot">Bot (Pocket CRT)</option>
+            <option value="none">None (Pure Diagrams)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="visual">Visual Editor</button>
+        <button class="tab-btn" data-tab="json">JSON Spec</button>
+      </div>
+
+      <div class="editor-scroll" id="editor-panel"></div>
+
+      <div class="status-strip">
+        <span id="validation-status" class="status-ok">✓ Valid deck</span>
+        <span id="slide-summary">4 slides · 2160×2700</span>
+      </div>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-toolbar">
+        <div class="stage-nav">
+          <button id="btn-prev" class="btn">← Prev</button>
+          <span id="slide-indicator" class="slide-pill">Slide 1 / 4 · Cover</span>
+          <button id="btn-next" class="btn">Next →</button>
+        </div>
+        <div class="stage-nav">
+          <button id="btn-view-single" class="btn btn-primary">Carousel</button>
+          <button id="btn-view-grid" class="btn">All Slides</button>
+        </div>
+      </div>
+      <div class="stage-canvas" id="stage-canvas"></div>
+    </section>
+  </main>
+
+  <div id="export-sandbox" aria-hidden="true"></div>
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="./studio.js"></script>
+</body>
+</html>

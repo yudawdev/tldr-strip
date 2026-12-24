@@ -1,0 +1,114 @@
+{
+  "palette": "pop-editorial",
+  "mascot": "pebble",
+  "footer": "MADE WITH TLDR-STRIP",
+  "cover": {
+    "title": "9 crisp AI habits that save hours every week",
+    "subtitle": "9 best workflows, TL;DR"
+  },
+  "items": [
+    {
+      "tag": "WORKSPACES",
+      "title": "Bundle context in one notebook",
+      "body": "Group specs, PDFs, past notes and custom rules into a single project folder so every prompt starts warm.",
+      "visual": {
+        "preset": "binder",
+        "props": {
+          "title": "PROJECT",
+          "blocks": ["PDF", "NOTES", "+ chats"]
+        }
+      }
+    },
+    {
+      "tag": "AGENTS",
+      "title": "Stage actions before approving",
+      "body": "Let an agent draft calendar invites, emails and PR descriptions first, then confirm the high-stakes click yourself.",
+      "visual": {
+        "preset": "panel",
+        "props": {
+          "header": "AGENT TAB",
+          "rows": ["Calendar", "Gmail draft"],
+          "cta": "1-TAP OK"
+        }
+      }
+    },
+    {
+      "tag": "CONTEXT",
+      "title": "Connect your real files safely",
+      "body": "Link only the folders you need—receipts, docs or notes—so answers cite your real numbers instead of guessing.",
+      "visual": {
+        "preset": "hub",
+        "props": {
+          "nodes": ["Wallet", "Drive", "Notes"]
+        }
+      }
+    },
+    {
+      "tag": "MULTIMODAL",
+      "title": "Point your camera to debug",
+      "body": "Snap error lights, wiring panels or dense manuals to extract structured checklists straight into a table.",
+      "visual": {
+        "preset": "scanner"
+      }
+    },
+    {
+      "tag": "PROTOTYPING",
+      "title": "Turn napkin sketches into UI",
+      "body": "Photograph a hand-drawn wireframe and ask for a working single-file prototype you can refine live in minutes.",
+      "visual": {
+        "preset": "transform",
+        "props": {
+          "fromLabel": "sketch",
+          "badge": "LIVE APP"
+        }
+      }
+    },
+    {
+      "tag": "LOCAL MODELS",
+      "title": "Run open models offline",
+      "body": "Keep private notes and quick drafts local on a 16 GB laptop—zero cloud latency, zero token bills on flights.",
+      "visual": {
+        "preset": "terminal",
+        "props": {
+          "cmd": "$ ollama run",
+          "sub": "gemma4:12b",
+          "badge": "OFFLINE OK"
+        }
+      }
+    },
+    {
+      "tag": "WRITING",
+      "title": "Turn rough bullets into crisp copy",
+      "body": "Paste messy voice memos plus your target audience to get four punchy, concrete points with strong verbs.",
+      "visual": {
+        "preset": "split",
+        "props": {
+          "left": "raw notes",
+          "right": "SHARP"
+        }
+      }
+    },
+    {
+      "tag": "PRESENTATIONS",
+      "title": "Ship slides & decks from docs",
+      "body": "Feed a finished memo to generate a clean visual outline and narrated overview before polishing the final story.",
+      "visual": {
+        "preset": "media",
+        "props": {
+          "badge": "SLIDES + DECK"
+        }
+      }
+    },
+    {
+      "tag": "DESIGN",
+      "title": "Edit one region, lock the rest",
+      "body": "Isolate a single object or exact hex swatch so brand colors and layout stay untouched across every iteration.",
+      "visual": {
+        "preset": "highlight",
+        "props": {
+          "code": "#FF6A4D"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "palette": "pop-editorial",
+  "mascot": "pip",
+  "footer": "TLDR-STRIP · VISUAL SUMMARY",
+  "cover": {
+    "title": "高效使用 AI 编程的\n6 个黄金习惯",
+    "subtitle": "6 条实战经验，TL;DR"
+  },
+  "items": [
+    {
+      "tag": "上下文管理",
+      "title": "把需求文档收进同一工作区",
+      "body": "把背景文档、接口定义和约束条件集中放进项目目录，每次对话直接复用，不再重复粘贴。",
+      "visual": {
+        "preset": "binder",
+        "props": {
+          "title": "SPEC",
+          "blocks": ["PRD", "API", "+ rules"]
+        }
+      }
+    },
+    {
+      "tag": "人机协作",
+      "title": "先让 Agent 出草稿再一键确认",
+      "body": "先生成变更计划、测试清单和 PR 描述，关键写入与发布动作留给自己最后拍板。",
+      "visual": {
+        "preset": "panel",
+        "props": {
+          "header": "PLAN MODE",
+          "rows": ["Diff 审阅", "单测通过"],
+          "cta": "CONFIRM"
+        }
+      }
+    },
+    {
+      "tag": "原型验证",
+      "title": "草图拍照直接生成可点原型",
+      "body": "纸上画出核心布局拍张照，5 分钟跑出可交互页面，先对齐体验再写后端逻辑。",
+      "visual": {
+        "preset": "transform",
+        "props": {
+          "fromLabel": "纸面草图",
+          "badge": "LIVE UI"
+        }
+      }
+    },
+    {
+      "tag": "本地隐私",
+      "title": "敏感资料用本地开源模型跑",
+      "body": "普通 16GB 笔记本即可离线运行轻量开源模型，处理个人财务与日记零数据外泄。",
+      "visual": {
+        "preset": "terminal",
+        "props": {
+          "cmd": "$ ollama run",
+          "sub": "local-12b",
+          "badge": "OFFLINE OK"
+        }
+      }
+    },
+    {
+      "tag": "知识沉淀",
+      "title": "把零散踩坑笔记压成清单",
+      "body": "每次排障结束后把杂乱记录整理成 3 条可复用检查项，下次遇到同类报错秒级定位。",
+      "visual": {
+        "preset": "checklist",
+        "props": {
+          "title": "SOP",
+          "items": ["复现步骤", "根因定位", "预防单测"]
+        }
+      }
+    },
+    {
+      "tag": "视觉表达",
+      "title": "长文转 4:5 撞色图卡传播",
+      "body": "把 3000 字长文提炼成 6–9 张高对比矢量卡片，文字永不糊、收藏率比纯文字高数倍。",
+      "visual": {
+        "preset": "bars",
+        "props": {
+          "badge": "高收藏结构"
+        }
+      }
+    }
+  ]
+}

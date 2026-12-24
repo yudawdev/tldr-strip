@@ -4,8 +4,8 @@
 
 Zero blurry AI-generated text. Zero `npm install` bloat. Works three ways out of the box:
 1. **Agent Skill (`SKILL.md`)** — Drop into Claude Code, Codex, Cursor, Windsurf, or Antigravity so your agent distills long reads and draws custom flat-vector diagrams automatically.
-2. **Zero-Dependency CLI** — Render pixel-sharp `2160×2700` (4:5) PNG slides + interactive HTML previews directly via local Chrome/Chromium.
-3. **Zero-Build Web Studio (`docs/index.html`)** — Deploy straight to GitHub Pages so non-developers can paste JSON (or copy a 1-click AI prompt), tweak palettes/mascots live, and export PNGs in the browser.
+2. **Zero-Install CLI** — Zero npm runtime dependencies; renders pixel-sharp `2160×2700` (4:5) PNG slides + interactive HTML previews directly via local Chrome/Chromium.
+3. **Live Web Studio** — Try it right in your browser at **[yudawdev.github.io/tldr-strip](https://yudawdev.github.io/tldr-strip/)**: paste JSON (or copy a 1-click AI prompt), tweak palettes/mascots live, and export PNGs with zero backend.
 
 > Visual layout inspired by [@IzzyOzen's awesome visual TL;DR summary format on X](https://x.com/IzzyOzen/status/2135927345211130243) — rebuilt from scratch as an open-source, customizable HTML + SVG engine with original switchable mascots, multi-palette themes, and EN/CJK bilingual typography.
 
@@ -39,19 +39,19 @@ Also works cleanly with **Chinese / CJK typography** out of the box:
 
 ### 1. Use as an Agent Skill (Claude Code / Codex / Cursor / Antigravity)
 
-Install via [`skills`](https://skills.sh) (after publishing to GitHub):
+Install via [`skills`](https://skills.sh):
 
 ```bash
-npx skills add <your-github-username>/tldr-strip
+npx skills add yudawdev/tldr-strip
 ```
 
 Or copy `SKILL.md` (and `bin/` + `src/`) into your project or `~/.claude/skills/tldr-strip/`. Then simply ask your agent:
 
 > "Use tldr-strip to turn this article into a 9-tip 4:5 visual summary carousel."
 
-### 2. Use the Zero-Dependency CLI
+### 2. Use the Zero-Install CLI
 
-Requires **Node.js >= 22** (or >= 18 for `--html-only`) and a local Chrome / Chromium / Edge / Brave install. **No `npm install` needed.**
+Requires **Node.js >= 22** (or >= 18 for `--html-only`) and a local Chrome / Chromium / Edge / Brave install. **No `npm install` or third-party runtime packages needed.**
 
 ```bash
 # Render the included English 9-tip showcase (4 slides @ 2160x2700)
@@ -71,16 +71,18 @@ node bin/tldr-strip.mjs validate examples/ai-workflow-tips.json
 node bin/tldr-strip.mjs init my-deck.json
 ```
 
-### 3. Use the Web Studio (Zero Build, GitHub Pages Ready)
+### 3. Use the Live Web Studio
 
-Run locally:
+Try it immediately online: **[https://yudawdev.github.io/tldr-strip/](https://yudawdev.github.io/tldr-strip/)**
+
+Or run locally:
 
 ```bash
 node bin/tldr-strip.mjs studio
 # Open http://127.0.0.1:4173
 ```
 
-Or enable **GitHub Pages → Source: Deploy from branch `main` → `/docs`** in your repository settings for an instant public web app. Non-technical users can click **Copy AI Prompt**, paste any article into ChatGPT/Claude/Gemini, paste the returned JSON back into the studio, and export `2160×2700` PNG slides in seconds.
+Non-technical users can click **Copy AI Prompt**, paste any article into ChatGPT/Claude/Gemini, paste the returned JSON back into the studio, and export `2160×2700` PNG slides in seconds (browser export loads Google Fonts & `html-to-image` on demand).
 
 ---
 
